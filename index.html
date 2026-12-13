@@ -311,7 +311,7 @@ h2.chapter-title{font-size:25px;line-height:1.45;margin:10px 0 8px;font-weight:7
 </aside>
 <section id="sheet">
 <div class="grip"></div>
-<div class="setrow"><label>字号</label><div class="stepper"><button data-step="fs:-1">A-</button><input type="range" id="fsRange" min="15" max="27" step="1"><button data-step="fs:1">A+</button></div><span class="val" id="fsVal"></span></div>
+<div class="setrow"><label>字号</label><div class="stepper"><button data-step="fs:-1">A-</button><input type="range" id="fsRange" min="13" max="40" step="1"><button data-step="fs:1">A+</button></div><span class="val" id="fsVal"></span></div>
 <div class="setrow"><label>行距</label><div class="stepper"><input type="range" id="lhRange" min="15" max="25" step="1"></div><span class="val" id="lhVal"></span></div>
 <div class="setrow"><label>段距</label><div class="stepper"><input type="range" id="gapRange" min="4" max="22" step="1"></div><span class="val" id="gapVal"></span></div>
 <div class="setrow"><label>边距</label><div class="stepper"><input type="range" id="mgRange" min="12" max="40" step="2"></div><span class="val" id="mgVal"></span></div>
@@ -1028,7 +1028,7 @@ bindRange("warmRange", "warm");
 bindRange("rateRange", "rate");
 document.querySelectorAll("[data-step]").forEach(b => b.onclick = () => {
   const parts = b.dataset.step.split(":");
-  settings[parts[0]] = Math.max(15, Math.min(27, settings[parts[0]] + Number(parts[1])));
+  settings[parts[0]] = Math.max(13, Math.min(40, settings[parts[0]] + Number(parts[1])));
   applySettings();
 });
 document.querySelectorAll(".swatch").forEach(b => b.onclick = () => { settings.theme = b.dataset.theme; applySettings(); });
