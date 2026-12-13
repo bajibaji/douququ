@@ -27,7 +27,7 @@ body{margin:0;background:var(--bg);color:var(--fg);transition:background .3s,col
 #topbar .book{font-weight:700;font-size:16px;white-space:nowrap}
 #topbar .chap{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 #topbar button{background:none;border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:6px 13px;font-size:13px;flex:none}
-#reader{max-width:680px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 22px 130px;font-family:"Noto Serif SC","Songti SC",STSong,SimSun,serif}
+#reader{max-width:680px;margin:0 auto;padding:calc(86px + env(safe-area-inset-top)) 22px 130px;font-family:"Noto Serif SC","Songti SC",STSong,SimSun,serif}
 body[data-font="sans"] #reader{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
 body[data-font="kai"] #reader{font-family:"Kaiti SC",KaiTi,STKaiti,"Noto Serif SC",serif}
 body[data-font="round"] #reader{font-family:"Yuanti SC","PingFang SC","Microsoft YaHei",sans-serif}
@@ -49,7 +49,7 @@ body[data-font="round"] #reader{font-family:"Yuanti SC","PingFang SC","Microsoft
 #updateBar{display:none;margin:0 0 22px;padding:14px 16px;border:1px solid var(--accent);border-radius:14px;background:color-mix(in srgb,var(--accent) 14%,var(--bg));font-size:14px;line-height:1.6}
 #updateBar.show{display:block}
 #updateBar button{margin-left:10px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:7px 16px;font-size:13px}
-h2.chapter-title{font-size:25px;line-height:1.45;margin:10px 0 8px;font-weight:700}
+h2.chapter-title{font-size:25px;line-height:1.45;margin:10px 0 8px;font-weight:700;word-break:break-all;overflow-wrap:anywhere}
 .chapter-meta{color:var(--muted);font-size:13px;margin-bottom:30px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 #content p{margin:0 0 var(--gap,1.05em);text-indent:var(--indent,2em);text-align:justify;word-break:break-all;border-radius:8px}
 #content p.marked{box-shadow:inset 3px 0 0 var(--gold);padding-left:10px}
