@@ -1,4 +1,4 @@
-const CACHE = "douququ-8c6ac2e06f10";
+const CACHE = "douququ-c8271fa562d0";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
