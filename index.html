@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
-<title>救世主 · 电子斗蛐蛐</title>
+<title>救世主 2.0 · 电子斗蛐蛐</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#000;--fg:#e8e2d4;--muted:#8a8578;--panel:#141414;--line:#262626;--accent:#c0392b;--gold:#d8b36a;--gua-bg:#171208}
@@ -237,7 +237,7 @@ h2.chapter-title{font-size:25px;line-height:1.45;margin:10px 0 8px;font-weight:7
 <div id="warm"></div>
 <div id="dim"></div>
 <div id="progress"></div>
-<div id="topbar"><span class="book">救世主</span><span class="chap" id="topChap"></span><button id="btnShare">分享</button><button id="btnListenTop">听书</button></div>
+<div id="topbar"><span class="book">救世主 2.0</span><span class="chap" id="topChap"></span><button id="btnShare">分享</button><button id="btnListenTop">听书</button></div>
 <main id="reader">
 <div id="updateBar"></div>
 <div id="content"></div>
@@ -256,7 +256,7 @@ h2.chapter-title{font-size:25px;line-height:1.45;margin:10px 0 8px;font-weight:7
 <button id="btnSet"><svg viewBox="0 0 24 24"><path d="M5 8h14M5 16h14"/><circle cx="9" cy="8" r="2.2"/><circle cx="15" cy="16" r="2.2"/></svg>设置</button>
 </nav>
 <section id="dramaView" aria-label="短剧">
-<div class="drama-head"><b>短剧</b><span>救世主</span><button class="drama-close" id="dramaClose">返回阅读</button></div>
+<div class="drama-head"><b>短剧</b><span>救世主 2.0</span><button class="drama-close" id="dramaClose">返回阅读</button></div>
 <div class="tv-wrap">
 <div class="antenna"><i></i><i></i></div>
 <div class="antenna-base"></div>
@@ -295,7 +295,7 @@ h2.chapter-title{font-size:25px;line-height:1.45;margin:10px 0 8px;font-weight:7
 </section>
 <div id="scrim"></div>
 <aside id="drawer">
-<div class="dhead"><b>救世主</b><span id="drawerSub"></span></div>
+<div class="dhead"><b>救世主 2.0</b><span id="drawerSub"></span></div>
 <div class="tabs">
 <button data-pane="paneToc" class="on">目录</button>
 <button data-pane="paneMarks">书签</button>
@@ -477,7 +477,7 @@ function statsHTML() {
 }
 function renderCover() {
   current = -1;
-  $("content").innerHTML = '<div class="cover"><h1>救世主</h1><div class="sub">电 子 斗 蛐 蛐</div><div class="latest">更新至 ' + LATEST + '<br>共 ' + CHAPTERS.length + ' 章</div>' +
+  $("content").innerHTML = '<div class="cover"><h1>救世主 2.0</h1><div class="sub">电 子 斗 蛐 蛐</div><div class="latest">更新至 ' + LATEST + '<br>共 ' + CHAPTERS.length + ' 章</div>' +
     '<button class="go" id="startBtn">' + (progress ? "继续阅读" : "开始阅读") + '</button><br>' +
     '<button class="go2" id="latestBtn">直达最新章</button>' +
     '<div class="stats">' + statsHTML() + "</div></div>";
@@ -513,7 +513,7 @@ function goChapter(i, ratio, announce, paraIdx) {
   $("btnPrev").disabled = i === 0;
   $("btnNext").disabled = i === CHAPTERS.length - 1;
   $("topChap").textContent = CHAPTERS[i].t;
-  document.title = CHAPTERS[i].t + " · 救世主";
+  document.title = CHAPTERS[i].t + " · 救世主 2.0";
   document.querySelectorAll(".toc-item").forEach((el, idx) => el.classList.toggle("current", idx === i));
   closePanels();
   paintMarks();
@@ -672,7 +672,7 @@ async function shareText(title, text, url) {
 }
 function shareChapter() {
   const i = current < 0 ? CHAPTERS.length - 1 : current;
-  shareText("救世主", "《救世主》" + CHAPTERS[i].t, chapterUrl(i));
+  shareText("救世主 2.0", "《救世主 2.0》" + CHAPTERS[i].t, chapterUrl(i));
 }
 let speakState = {on: false, paused: false, ch: -1, idx: 0};
 function speakButtons() {
@@ -1046,7 +1046,7 @@ function openAction(el) {
 $("actMark").onclick = () => { if (actionPara) toggleMark(actionPara.ch, actionPara.idx, actionPara.text); closePanels(); };
 $("actCopy").onclick = () => { if (actionPara) copyText(actionPara.text, "段落已复制"); closePanels(); };
 $("actShare").onclick = () => {
-  if (actionPara) shareText("救世主", actionPara.text + " ——《救世主》" + CHAPTERS[actionPara.ch].t, chapterUrl(actionPara.ch));
+  if (actionPara) shareText("救世主", actionPara.text + " ——《救世主 2.0》" + CHAPTERS[actionPara.ch].t, chapterUrl(actionPara.ch));
   closePanels();
 };
 $("actListen").onclick = () => { if (actionPara) speakFrom(actionPara.ch, actionPara.idx); closePanels(); };
