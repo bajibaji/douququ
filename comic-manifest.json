@@ -1,6 +1,6 @@
 {
-  "version": "3b1738566b2d230a-32",
-  "totalPages": 32,
+  "version": "9e4589a11d3329ca-33",
+  "totalPages": 33,
   "chapters": [
     {
       "t": "第一章",
@@ -285,6 +285,14 @@
             149408
           ],
           "bytes": 149408
+        },
+        {
+          "src": "comic/ch05/page-05.b64",
+          "n": 1,
+          "sizes": [
+            166348
+          ],
+          "bytes": 166348
         }
       ]
     }
