@@ -1,6 +1,6 @@
 {
-  "version": "cc05b91ee4f3d828-15",
-  "totalPages": 15,
+  "version": "2c8564ec5fc4891d-21",
+  "totalPages": 21,
   "chapters": [
     {
       "t": "第一章",
@@ -137,6 +137,54 @@
             156500
           ],
           "bytes": 156500
+        },
+        {
+          "src": "comic/ch03/page-02.b64",
+          "n": 1,
+          "sizes": [
+            180684
+          ],
+          "bytes": 180684
+        },
+        {
+          "src": "comic/ch03/page-03.b64",
+          "n": 1,
+          "sizes": [
+            175344
+          ],
+          "bytes": 175344
+        },
+        {
+          "src": "comic/ch03/page-04.b64",
+          "n": 1,
+          "sizes": [
+            157200
+          ],
+          "bytes": 157200
+        },
+        {
+          "src": "comic/ch03/page-05.b64",
+          "n": 1,
+          "sizes": [
+            190424
+          ],
+          "bytes": 190424
+        },
+        {
+          "src": "comic/ch03/page-06.b64",
+          "n": 1,
+          "sizes": [
+            193348
+          ],
+          "bytes": 193348
+        },
+        {
+          "src": "comic/ch03/page-07.b64",
+          "n": 1,
+          "sizes": [
+            150516
+          ],
+          "bytes": 150516
         }
       ]
     }
