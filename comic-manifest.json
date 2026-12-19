@@ -1,6 +1,6 @@
 {
-  "version": "afaa69937dfd0786-49",
-  "totalPages": 49,
+  "version": "b637397dfe2ba8dd-105",
+  "totalPages": 105,
   "chapters": [
     {
       "t": "第一章",
@@ -433,6 +433,502 @@
             188876
           ],
           "bytes": 188876
+        }
+      ]
+    },
+    {
+      "t": "第八章",
+      "s": "别让警察看着吃",
+      "pages": [
+        {
+          "src": "comic/ch08/page-01.b64",
+          "n": 1,
+          "sizes": [
+            147412
+          ],
+          "bytes": 147412
+        },
+        {
+          "src": "comic/ch08/page-02.b64",
+          "n": 1,
+          "sizes": [
+            201980
+          ],
+          "bytes": 201980
+        },
+        {
+          "src": "comic/ch08/page-03.b64",
+          "n": 1,
+          "sizes": [
+            193104
+          ],
+          "bytes": 193104
+        },
+        {
+          "src": "comic/ch08/page-04.b64",
+          "n": 1,
+          "sizes": [
+            178168
+          ],
+          "bytes": 178168
+        },
+        {
+          "src": "comic/ch08/page-05.b64",
+          "n": 1,
+          "sizes": [
+            192040
+          ],
+          "bytes": 192040
+        },
+        {
+          "src": "comic/ch08/page-06.b64",
+          "n": 1,
+          "sizes": [
+            173956
+          ],
+          "bytes": 173956
+        },
+        {
+          "src": "comic/ch08/page-07.b64",
+          "n": 1,
+          "sizes": [
+            157220
+          ],
+          "bytes": 157220
+        }
+      ]
+    },
+    {
+      "t": "第九章",
+      "s": "十七号摊位",
+      "pages": [
+        {
+          "src": "comic/ch09/page-01.b64",
+          "n": 1,
+          "sizes": [
+            166568
+          ],
+          "bytes": 166568
+        },
+        {
+          "src": "comic/ch09/page-02.b64",
+          "n": 1,
+          "sizes": [
+            200852
+          ],
+          "bytes": 200852
+        },
+        {
+          "src": "comic/ch09/page-03.b64",
+          "n": 1,
+          "sizes": [
+            156868
+          ],
+          "bytes": 156868
+        },
+        {
+          "src": "comic/ch09/page-04.b64",
+          "n": 1,
+          "sizes": [
+            158560
+          ],
+          "bytes": 158560
+        },
+        {
+          "src": "comic/ch09/page-05.b64",
+          "n": 1,
+          "sizes": [
+            165780
+          ],
+          "bytes": 165780
+        },
+        {
+          "src": "comic/ch09/page-06.b64",
+          "n": 1,
+          "sizes": [
+            179960
+          ],
+          "bytes": 179960
+        },
+        {
+          "src": "comic/ch09/page-07.b64",
+          "n": 1,
+          "sizes": [
+            160828
+          ],
+          "bytes": 160828
+        }
+      ]
+    },
+    {
+      "t": "第十章",
+      "s": "五号",
+      "pages": [
+        {
+          "src": "comic/ch10/page-01.b64",
+          "n": 1,
+          "sizes": [
+            170088
+          ],
+          "bytes": 170088
+        },
+        {
+          "src": "comic/ch10/page-02.b64",
+          "n": 1,
+          "sizes": [
+            182416
+          ],
+          "bytes": 182416
+        },
+        {
+          "src": "comic/ch10/page-03.b64",
+          "n": 1,
+          "sizes": [
+            182204
+          ],
+          "bytes": 182204
+        },
+        {
+          "src": "comic/ch10/page-04.b64",
+          "n": 1,
+          "sizes": [
+            134428
+          ],
+          "bytes": 134428
+        },
+        {
+          "src": "comic/ch10/page-05.b64",
+          "n": 1,
+          "sizes": [
+            206480
+          ],
+          "bytes": 206480
+        },
+        {
+          "src": "comic/ch10/page-06.b64",
+          "n": 1,
+          "sizes": [
+            177168
+          ],
+          "bytes": 177168
+        },
+        {
+          "src": "comic/ch10/page-07.b64",
+          "n": 1,
+          "sizes": [
+            182716
+          ],
+          "bytes": 182716
+        }
+      ]
+    },
+    {
+      "t": "第十一章",
+      "s": "扣着的书",
+      "pages": [
+        {
+          "src": "comic/ch11/page-01.b64",
+          "n": 1,
+          "sizes": [
+            173024
+          ],
+          "bytes": 173024
+        },
+        {
+          "src": "comic/ch11/page-02.b64",
+          "n": 1,
+          "sizes": [
+            167104
+          ],
+          "bytes": 167104
+        },
+        {
+          "src": "comic/ch11/page-03.b64",
+          "n": 1,
+          "sizes": [
+            173244
+          ],
+          "bytes": 173244
+        },
+        {
+          "src": "comic/ch11/page-04.b64",
+          "n": 1,
+          "sizes": [
+            133016
+          ],
+          "bytes": 133016
+        },
+        {
+          "src": "comic/ch11/page-05.b64",
+          "n": 1,
+          "sizes": [
+            149936
+          ],
+          "bytes": 149936
+        },
+        {
+          "src": "comic/ch11/page-06.b64",
+          "n": 1,
+          "sizes": [
+            185808
+          ],
+          "bytes": 185808
+        },
+        {
+          "src": "comic/ch11/page-07.b64",
+          "n": 1,
+          "sizes": [
+            166836
+          ],
+          "bytes": 166836
+        }
+      ]
+    },
+    {
+      "t": "第十二章",
+      "s": "找我的人",
+      "pages": [
+        {
+          "src": "comic/ch12/page-01.b64",
+          "n": 1,
+          "sizes": [
+            138648
+          ],
+          "bytes": 138648
+        },
+        {
+          "src": "comic/ch12/page-02.b64",
+          "n": 1,
+          "sizes": [
+            194308
+          ],
+          "bytes": 194308
+        },
+        {
+          "src": "comic/ch12/page-03.b64",
+          "n": 1,
+          "sizes": [
+            103816
+          ],
+          "bytes": 103816
+        },
+        {
+          "src": "comic/ch12/page-04.b64",
+          "n": 1,
+          "sizes": [
+            137712
+          ],
+          "bytes": 137712
+        },
+        {
+          "src": "comic/ch12/page-05.b64",
+          "n": 1,
+          "sizes": [
+            136640
+          ],
+          "bytes": 136640
+        },
+        {
+          "src": "comic/ch12/page-06.b64",
+          "n": 1,
+          "sizes": [
+            163820
+          ],
+          "bytes": 163820
+        },
+        {
+          "src": "comic/ch12/page-07.b64",
+          "n": 1,
+          "sizes": [
+            168156
+          ],
+          "bytes": 168156
+        }
+      ]
+    },
+    {
+      "t": "第十三章",
+      "s": "七号吃一半",
+      "pages": [
+        {
+          "src": "comic/ch13/page-01.b64",
+          "n": 1,
+          "sizes": [
+            152092
+          ],
+          "bytes": 152092
+        },
+        {
+          "src": "comic/ch13/page-02.b64",
+          "n": 1,
+          "sizes": [
+            128688
+          ],
+          "bytes": 128688
+        },
+        {
+          "src": "comic/ch13/page-03.b64",
+          "n": 1,
+          "sizes": [
+            100128
+          ],
+          "bytes": 100128
+        },
+        {
+          "src": "comic/ch13/page-04.b64",
+          "n": 1,
+          "sizes": [
+            161388
+          ],
+          "bytes": 161388
+        },
+        {
+          "src": "comic/ch13/page-05.b64",
+          "n": 1,
+          "sizes": [
+            154028
+          ],
+          "bytes": 154028
+        },
+        {
+          "src": "comic/ch13/page-06.b64",
+          "n": 1,
+          "sizes": [
+            128076
+          ],
+          "bytes": 128076
+        },
+        {
+          "src": "comic/ch13/page-07.b64",
+          "n": 1,
+          "sizes": [
+            152188
+          ],
+          "bytes": 152188
+        }
+      ]
+    },
+    {
+      "t": "第十四章",
+      "s": "二号",
+      "pages": [
+        {
+          "src": "comic/ch14/page-01.b64",
+          "n": 1,
+          "sizes": [
+            164392
+          ],
+          "bytes": 164392
+        },
+        {
+          "src": "comic/ch14/page-02.b64",
+          "n": 1,
+          "sizes": [
+            205672
+          ],
+          "bytes": 205672
+        },
+        {
+          "src": "comic/ch14/page-03.b64",
+          "n": 1,
+          "sizes": [
+            182816
+          ],
+          "bytes": 182816
+        },
+        {
+          "src": "comic/ch14/page-04.b64",
+          "n": 1,
+          "sizes": [
+            162916
+          ],
+          "bytes": 162916
+        },
+        {
+          "src": "comic/ch14/page-05.b64",
+          "n": 1,
+          "sizes": [
+            156860
+          ],
+          "bytes": 156860
+        },
+        {
+          "src": "comic/ch14/page-06.b64",
+          "n": 1,
+          "sizes": [
+            151044
+          ],
+          "bytes": 151044
+        },
+        {
+          "src": "comic/ch14/page-07.b64",
+          "n": 1,
+          "sizes": [
+            160756
+          ],
+          "bytes": 160756
+        }
+      ]
+    },
+    {
+      "t": "第十五章",
+      "s": "最后一句",
+      "pages": [
+        {
+          "src": "comic/ch15/page-01.b64",
+          "n": 1,
+          "sizes": [
+            170372
+          ],
+          "bytes": 170372
+        },
+        {
+          "src": "comic/ch15/page-02.b64",
+          "n": 1,
+          "sizes": [
+            190080
+          ],
+          "bytes": 190080
+        },
+        {
+          "src": "comic/ch15/page-03.b64",
+          "n": 1,
+          "sizes": [
+            170948
+          ],
+          "bytes": 170948
+        },
+        {
+          "src": "comic/ch15/page-04.b64",
+          "n": 1,
+          "sizes": [
+            188304
+          ],
+          "bytes": 188304
+        },
+        {
+          "src": "comic/ch15/page-05.b64",
+          "n": 1,
+          "sizes": [
+            190704
+          ],
+          "bytes": 190704
+        },
+        {
+          "src": "comic/ch15/page-06.b64",
+          "n": 1,
+          "sizes": [
+            171876
+          ],
+          "bytes": 171876
+        },
+        {
+          "src": "comic/ch15/page-07.b64",
+          "n": 1,
+          "sizes": [
+            134352
+          ],
+          "bytes": 134352
         }
       ]
     }
