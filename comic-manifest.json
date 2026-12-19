@@ -1,6 +1,6 @@
 {
-  "version": "05fa4ca0f9e4a949-28",
-  "totalPages": 28,
+  "version": "6df4e8bff99e6a60-29",
+  "totalPages": 29,
   "chapters": [
     {
       "t": "第一章",
@@ -247,6 +247,20 @@
             148484
           ],
           "bytes": 148484
+        }
+      ]
+    },
+    {
+      "t": "第五章",
+      "s": "门外的人",
+      "pages": [
+        {
+          "src": "comic/ch05/page-01.b64",
+          "n": 1,
+          "sizes": [
+            132628
+          ],
+          "bytes": 132628
         }
       ]
     }
