@@ -1,6 +1,6 @@
 {
-  "version": "2c8564ec5fc4891d-21",
-  "totalPages": 21,
+  "version": "c801db5fec0e41c1-22",
+  "totalPages": 22,
   "chapters": [
     {
       "t": "第一章",
@@ -185,6 +185,20 @@
             150516
           ],
           "bytes": 150516
+        }
+      ]
+    },
+    {
+      "t": "第四章",
+      "s": "吃了别睡",
+      "pages": [
+        {
+          "src": "comic/ch04/page-01.b64",
+          "n": 1,
+          "sizes": [
+            170536
+          ],
+          "bytes": 170536
         }
       ]
     }
