@@ -271,11 +271,11 @@ h2.chapter-title{font-size:25px;line-height:1.45;margin:10px 0 8px;font-weight:7
 #comicNav button span{color:#a68f68;font-size:12.5px}
 #comicNav button.current{background:#2c2113;border-color:#c9973f;color:#f4e3ba}
 .comic-chapter{scroll-margin-top:70px}
-#comicNotice{position:fixed;left:50%;transform:translate(-50%,140%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:130;width:min(680px,calc(100vw - 24px));display:flex;align-items:center;gap:10px;background:#241b10;color:#f0e2c4;border:1px solid #a67c3d;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.45;box-shadow:0 10px 32px rgba(0,0,0,.55);transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+#comicNotice{position:fixed;left:50%;transform:translate(-50%,140%);bottom:calc(108px + env(safe-area-inset-bottom));z-index:130;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;width:min(680px,calc(100vw - 24px));display:flex;align-items:center;gap:10px;background:#241b10;color:#f0e2c4;border:1px solid #a67c3d;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.45;box-shadow:0 10px 32px rgba(0,0,0,.55);transition:transform .35s cubic-bezier(.22,.61,.36,1)}
 #comicNotice.show{transform:translate(-50%,0)}
 #comicNotice span{flex:1}
-#comicNotice button{flex:0 0 auto;background:#a67c3d;color:#171008;border:0;border-radius:8px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer}
-#comicNotice .notice-close{background:transparent;color:#cbb98f;padding:6px 8px;font-size:18px;font-weight:400}
+#comicNotice button{flex:0 0 auto;background:#a67c3d;color:#171008;border:0;border-radius:8px;padding:8px 16px;font-size:15px;font-weight:700;cursor:pointer;min-width:44px;min-height:44px;touch-action:manipulation}
+#comicNotice .notice-close{background:rgba(255,255,255,.08);color:#f0e2c4;padding:0;font-size:22px;font-weight:400;width:44px;height:44px;border-radius:50%}
 </style>
 </head>
 <body data-theme="black" data-font="serif">
@@ -1057,6 +1057,9 @@ let comicVersion = COMIC_VERSION;
 let comicObserver = null;
 let comicChecking = false;
 let comicDismissedVersion = "";
+let comicNoticeTimer = 0;
+let comicNoticeVersion = "";
+try { comicDismissedVersion = sessionStorage.getItem("douququComicDismissed") || ""; } catch (e) {}
 let comicNoticeTarget = null;
 let comicNoticeReload = false;
 let comicMode = "strip";
@@ -1287,18 +1290,31 @@ function loadComicPages() {
   preloadComicAround(comicIndex);
   flat.forEach(item => observeComicImg(item.pg));
 }
-function showComicNotice(text, goLabel, target, reload) {
+function showComicNotice(text, goLabel, target, reload, version) {
+  if (version && version === comicDismissedVersion) return;
   $("comicNoticeText").textContent = text;
   $("comicNoticeGo").textContent = goLabel;
   comicNoticeTarget = target;
   comicNoticeReload = !!reload;
+  comicNoticeVersion = version || comicVersion;
   $("comicNotice").classList.add("show");
+  clearTimeout(comicNoticeTimer);
+  comicNoticeTimer = setTimeout(() => dismissComicNotice(), 15000);
 }
 function hideComicNotice() {
+  clearTimeout(comicNoticeTimer);
   $("comicNotice").classList.remove("show");
 }
-$("comicNoticeGo").onclick = () => {
+function dismissComicNotice() {
+  comicDismissedVersion = comicNoticeVersion || comicVersion;
+  try { sessionStorage.setItem("douququComicDismissed", comicDismissedVersion); } catch (e) {}
   hideComicNotice();
+}
+["pointerdown", "touchstart", "touchend", "click"].forEach(ev => {
+  $("comicNotice").addEventListener(ev, e => e.stopPropagation(), {passive: true});
+});
+$("comicNoticeGo").onclick = () => {
+  dismissComicNotice();
   if (comicNoticeReload) {
     location.reload();
     return;
@@ -1316,8 +1332,7 @@ $("comicNoticeGo").onclick = () => {
   }
 };
 $("comicNoticeClose").onclick = () => {
-  comicDismissedVersion = comicVersion;
-  hideComicNotice();
+  dismissComicNotice();
 };
 function applyComicUpdate(manifest) {
   const next = manifest.chapters;
@@ -1336,7 +1351,7 @@ function applyComicUpdate(manifest) {
   if (replaced) {
     if (manifest.version !== comicDismissedVersion) {
       comicVersion = manifest.version;
-      showComicNotice("漫画有新更新，点这里刷新查看", "刷新", null, true);
+      showComicNotice("漫画有新更新，点这里刷新查看", "刷新", null, true, manifest.version);
     }
     return;
   }
@@ -1387,11 +1402,11 @@ function applyComicUpdate(manifest) {
     preloadComicAround(comicIndex);
   }
   if (addedChapters.length === 1) {
-    showComicNotice("漫画更新了：新增" + addedChapters[0].t + "，已同步，往下划就能看", "去看", firstTarget, false);
+    showComicNotice("漫画更新了：新增" + addedChapters[0].t + "，已同步，往下划就能看", "去看", firstTarget, false, manifest.version);
   } else if (addedChapters.length > 1) {
-    showComicNotice("漫画更新了：新增" + addedChapters.length + "章，已同步，往下划就能看", "去看", firstTarget, false);
+    showComicNotice("漫画更新了：新增" + addedChapters.length + "章，已同步，往下划就能看", "去看", firstTarget, false, manifest.version);
   } else if (addedPages > 0) {
-    showComicNotice("漫画更新了：新增" + addedPages + "页，已同步，往下划就能看", "去看", firstTarget, false);
+    showComicNotice("漫画更新了：新增" + addedPages + "页，已同步，往下划就能看", "去看", firstTarget, false, manifest.version);
   }
 }
 async function checkComicUpdate() {
