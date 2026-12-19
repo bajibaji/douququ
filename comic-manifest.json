@@ -1,6 +1,6 @@
 {
-  "version": "c9199c76b7a9279c-14",
-  "totalPages": 14,
+  "version": "cc05b91ee4f3d828-15",
+  "totalPages": 15,
   "chapters": [
     {
       "t": "第一章",
@@ -123,6 +123,20 @@
             136352
           ],
           "bytes": 136352
+        }
+      ]
+    },
+    {
+      "t": "第三章",
+      "s": "红色盒子",
+      "pages": [
+        {
+          "src": "comic/ch03/page-01.b64",
+          "n": 1,
+          "sizes": [
+            156500
+          ],
+          "bytes": 156500
         }
       ]
     }
