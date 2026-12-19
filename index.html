@@ -347,8 +347,8 @@ h2.chapter-title{font-size:25px;line-height:1.45;margin:10px 0 8px;font-weight:7
 #comicNav button.current .nav-main b{color:var(--c-gold-soft)}
 #comicNav button.current .nav-state{color:var(--c-gold-soft);font-weight:700}
 #comicNav button .nav-bar{position:absolute;left:0;bottom:0;height:4px;background:var(--c-gold);border-radius:var(--r-pill)}
-#comicNotice{position:fixed;left:50%;bottom:calc(132px + env(safe-area-inset-bottom));z-index:130;width:min(680px,calc(100vw - 24px));display:flex;align-items:center;gap:var(--sp-2);background:var(--c-surface);color:var(--c-text);border:1px solid var(--c-gold-line);border-radius:var(--r-card);padding:var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-4);font-size:var(--fs-15);line-height:1.45;box-shadow:0 8px 24px var(--c-shadow);transform:translate(-50%,160%);transition:transform .35s var(--ease);pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-#comicNotice.show{transform:translate(-50%,0)}
+#comicNotice{position:fixed;left:50%;bottom:calc(132px + env(safe-area-inset-bottom));z-index:130;width:min(680px,calc(100vw - 24px));display:flex;align-items:center;gap:var(--sp-2);background:var(--c-surface);color:var(--c-text);border:1px solid var(--c-gold-line);border-radius:var(--r-card);padding:var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-4);font-size:var(--fs-15);line-height:1.45;box-shadow:0 8px 24px var(--c-shadow);transform:translate(-50%,160%);transition:transform .35s var(--ease),opacity .35s var(--ease),visibility .35s;opacity:0;visibility:hidden;pointer-events:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#comicNotice.show{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto}
 #comicNoticeText{flex:1;min-width:0}
 #comicNotice button{flex:0 0 auto;background:var(--c-gold);color:var(--c-bg);border:0;border-radius:var(--r-pill);padding:0 var(--sp-4);font-size:var(--fs-15);font-weight:700;cursor:pointer;min-width:44px;min-height:44px}
 #comicNotice .notice-close{width:44px;height:44px;background:var(--c-fill);color:var(--c-text);padding:0;font-size:var(--fs-20);font-weight:400;line-height:1}
