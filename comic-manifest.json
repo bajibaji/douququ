@@ -1,6 +1,6 @@
 {
-  "version": "47b9fac3f73f93ae-35",
-  "totalPages": 35,
+  "version": "3e7be467db7f3f62-36",
+  "totalPages": 36,
   "chapters": [
     {
       "t": "第一章",
@@ -309,6 +309,20 @@
             207864
           ],
           "bytes": 207864
+        }
+      ]
+    },
+    {
+      "t": "第六章",
+      "s": "名字长了一笔",
+      "pages": [
+        {
+          "src": "comic/ch06/page-01.b64",
+          "n": 1,
+          "sizes": [
+            177820
+          ],
+          "bytes": 177820
         }
       ]
     }
