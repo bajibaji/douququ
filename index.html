@@ -231,24 +231,47 @@ h2.chapter-title{font-size:25px;line-height:1.45;margin:10px 0 8px;font-weight:7
 .channel:active{transform:none}
 .tv-load,.tv-load-bar{transition:none}
 }
-#comicView{position:fixed;inset:0;height:100dvh;z-index:96;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#14100c;color:#e8dcc4;transform:translateY(103%);transition:transform .38s cubic-bezier(.22,.61,.36,1);padding:calc(12px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(30px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
+#comicView{position:fixed;inset:0;height:100dvh;z-index:96;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#0d0b09;color:#e8dcc4;transform:translateY(103%);transition:transform .38s cubic-bezier(.22,.61,.36,1);padding:calc(58px + env(safe-area-inset-top)) calc(6px + env(safe-area-inset-right)) calc(86px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left));touch-action:pan-y}
 #comicView.show{transform:none}
-.comic-head{display:flex;align-items:center;gap:12px;max-width:720px;margin:0 auto 8px}
-.comic-head b{font-size:19px;letter-spacing:.3em;flex:1}
-.comic-head span{color:#a68f68;font-size:12.5px;letter-spacing:.12em}
+#comicView.paged{overflow:hidden;padding:0;touch-action:none}
 .comic-title{max-width:720px;margin:10px auto 14px;text-align:center;font-size:17px;letter-spacing:.18em}
 .comic-title span{display:block;margin-top:5px;color:#a68f68;font-size:13px;letter-spacing:.1em}
-.comic-page{max-width:720px;margin:0 auto 18px}
-.comic-page figure{margin:0;background:#211a12;border:1px solid #453723;border-radius:6px;overflow:hidden}
-.comic-page img{display:block;width:100%;height:auto;aspect-ratio:1024/1440;object-fit:cover;background:#211a12}
-.comic-page figcaption{padding:9px 12px;color:#cbb98f;font-size:13px;letter-spacing:.15em;text-align:center}
+#comicView.paged .comic-title,#comicView.paged .comic-status{display:none}
+.comic-page{max-width:720px;margin:0 auto 10px}
+.comic-page figure{margin:0;background:#171310;overflow:hidden;transform-origin:center center;will-change:transform}
+.comic-page img{display:block;width:100%;height:auto;aspect-ratio:720/1013;object-fit:contain;background:#171310;-webkit-user-drag:none;user-select:none}
+.comic-page figcaption{padding:7px 12px;color:#8f7c5c;font-size:12.5px;letter-spacing:.15em;text-align:center}
+#comicView.paged .comic-page{display:none;max-width:none;margin:0;height:100dvh}
+#comicView.paged .comic-page.current{display:flex;align-items:center;justify-content:center}
+#comicView.paged .comic-page figure{height:100%;display:flex;align-items:center;justify-content:center;background:transparent}
+#comicView.paged .comic-page img{width:auto;height:auto;max-width:100vw;max-height:100dvh}
+#comicView.paged .comic-page figcaption{display:none}
 .comic-status{max-width:720px;margin:0 auto 14px;text-align:center;color:#a68f68;font-size:13px;letter-spacing:.1em}
-.comic-nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;max-width:720px;margin:0 auto 6px;padding:8px 2px;background:rgba(20,16,12,.94);scrollbar-width:none}
-.comic-nav::-webkit-scrollbar{display:none}
-.comic-nav button{flex:0 0 auto;background:#211a12;color:#e8dcc4;border:1px solid #6b532f;border-radius:999px;padding:8px 14px;font-size:14px;letter-spacing:.06em;cursor:pointer}
-.comic-nav button:active{background:#3a2c18}
-.comic-chapter{scroll-margin-top:64px}
-#comicNotice{position:fixed;left:50%;transform:translate(-50%,140%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:130;width:min(680px,calc(100vw - 24px));display:flex;align-items:center;gap:10px;background:#241b10;color:#f0e2c4;border:1px solid #a67c3d;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.45;box-shadow:0 10px 32px rgba(0,0,0,.55);transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+.comic-bar{position:fixed;left:0;right:0;z-index:110;display:flex;align-items:center;gap:8px;background:rgba(16,13,10,.92);backdrop-filter:blur(10px);transition:transform .28s ease,opacity .28s ease}
+#comicTopBar{top:0;padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 8px calc(10px + env(safe-area-inset-left));border-bottom:1px solid #33291b}
+#comicBottomBar{bottom:0;padding:8px calc(10px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));border-top:1px solid #33291b}
+#comicView.bars-hidden #comicTopBar{transform:translateY(-110%);opacity:0;pointer-events:none}
+#comicView.bars-hidden #comicBottomBar{transform:translateY(110%);opacity:0;pointer-events:none}
+.comic-bar button{flex:0 0 auto;background:#241c12;color:#e8dcc4;border:1px solid #6b532f;border-radius:999px;padding:8px 13px;font-size:14px;cursor:pointer;min-height:38px}
+.comic-bar button:active{background:#3a2c18}
+.comic-bar button:disabled{opacity:.35}
+#comicBarTitle{flex:1;min-width:0;text-align:center;font-size:15px;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#comicBarTitle span{color:#a68f68;font-size:12px;margin-left:6px}
+#comicProgressWrap{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#comicPageLabel{text-align:center;color:#cbb98f;font-size:12px;letter-spacing:.08em}
+#comicProgress{width:100%;accent-color:#c9973f;height:28px;margin:0}
+#comicDrawerScrim{position:fixed;inset:0;z-index:118;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s ease}
+#comicDrawerScrim.show{opacity:1;pointer-events:auto}
+#comicDrawer{position:fixed;top:0;right:0;bottom:0;z-index:120;width:min(320px,84vw);background:#171310;border-left:1px solid #453723;transform:translateX(103%);transition:transform .3s cubic-bezier(.22,.61,.36,1);padding:calc(16px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));overflow-y:auto}
+#comicDrawer.show{transform:none}
+#comicDrawer h3{margin:0 0 4px;font-size:17px;letter-spacing:.2em}
+#comicDrawer p{margin:0 0 14px;color:#a68f68;font-size:12.5px}
+#comicNav{display:flex;flex-direction:column;gap:6px}
+#comicNav button{display:flex;justify-content:space-between;gap:10px;text-align:left;background:transparent;color:#e8dcc4;border:1px solid #33291b;border-radius:10px;padding:12px 14px;font-size:15px;cursor:pointer}
+#comicNav button span{color:#a68f68;font-size:12.5px}
+#comicNav button.current{background:#2c2113;border-color:#c9973f;color:#f4e3ba}
+.comic-chapter{scroll-margin-top:70px}
+#comicNotice{position:fixed;left:50%;transform:translate(-50%,140%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:130;width:min(680px,calc(100vw - 24px));display:flex;align-items:center;gap:10px;background:#241b10;color:#f0e2c4;border:1px solid #a67c3d;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.45;box-shadow:0 10px 32px rgba(0,0,0,.55);transition:transform .35s cubic-bezier(.22,.61,.36,1)}
 #comicNotice.show{transform:translate(-50%,0)}
 #comicNotice span{flex:1}
 #comicNotice button{flex:0 0 auto;background:#a67c3d;color:#171008;border:0;border-radius:8px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer}
@@ -317,9 +340,11 @@ h2.chapter-title{font-size:25px;line-height:1.45;margin:10px 0 8px;font-weight:7
 <div class="drama-note">点频道换台，点屏幕播放或暂停</div>
 </section>
 <section id="comicView" aria-label="漫画">
-<div class="comic-head"><b>漫画</b><span>救世主 2.0</span><button class="drama-close" id="comicClose">看文字小说</button></div>
-<div class="comic-nav" id="comicNav"></div>
 <div id="comicBody"></div>
+<div class="comic-bar" id="comicTopBar"><button id="comicTocBtn">目录</button><div id="comicBarTitle">漫画<span>救世主 2.0</span></div><button id="comicClose">看文字小说</button></div>
+<div class="comic-bar" id="comicBottomBar"><button id="comicPrevChap">上一章</button><div id="comicProgressWrap"><div id="comicPageLabel"></div><input type="range" id="comicProgress" min="0" max="0" step="1" value="0" aria-label="漫画进度"></div><button id="comicNextChap">下一章</button><button id="comicModeBtn">翻页</button></div>
+<div id="comicDrawerScrim"></div>
+<aside id="comicDrawer" aria-label="漫画目录"><h3>漫画目录</h3><p>救世主 2.0</p><div id="comicNav"></div></aside>
 </section>
 <div id="comicNotice" role="status"><span id="comicNoticeText"></span><button id="comicNoticeGo">去看</button><button class="notice-close" id="comicNoticeClose" aria-label="关闭">×</button></div>
 <div id="scrim"></div>
@@ -476,7 +501,7 @@ function openDrawer(pane) {
   document.querySelectorAll(".pane").forEach(p => p.classList.toggle("show", p.id === pane));
   if (pane === "paneToc") {
     const cur = document.querySelector(".toc-item.current");
-    if (cur) cur.scrollIntoView({block: "center"});
+    if (cur && cur.scrollIntoView) cur.scrollIntoView({block: "center"});
   }
   if (pane === "paneMarks") buildMarks();
   if (pane === "paneSearch") setTimeout(() => $("searchInput").focus(), 320);
@@ -1034,10 +1059,23 @@ let comicChecking = false;
 let comicDismissedVersion = "";
 let comicNoticeTarget = null;
 let comicNoticeReload = false;
+let comicMode = "strip";
+let comicIndex = 0;
+let comicBarsTimer = 0;
+let comicZoom = 1;
+let comicZoomX = 0;
+let comicZoomY = 0;
+try {
+  comicMode = localStorage.getItem("douququComicMode") === "paged" ? "paged" : "strip";
+  comicIndex = Math.max(0, Number(localStorage.getItem("douququComicPos")) || 0);
+} catch (e) {}
 function comicFlatOf(chapters) {
   const flat = [];
-  chapters.forEach(chap => (chap.pages || []).forEach(pg => flat.push(pg)));
+  chapters.forEach((chap, ci) => (chap.pages || []).forEach((pg, pi) => flat.push({pg: pg, ci: ci, pi: pi})));
   return flat;
+}
+function comicFlat() {
+  return comicFlatOf(comicData);
 }
 function comicStatusText() {
   const status = $("comicStatus");
@@ -1058,6 +1096,10 @@ async function loadOneComic(pg) {
     if (status) status.textContent = "有页没载入，检查网络后重新打开漫画";
   }
 }
+function preloadComicAround(index) {
+  const flat = comicFlat();
+  for (let i = Math.max(0, index - 3); i <= Math.min(flat.length - 1, index + 3); i++) loadOneComic(flat[i].pg);
+}
 function observeComicImg(pg) {
   const img = document.querySelector('img[data-comic="' + pg.src + '"]');
   if (!img || img.src) return;
@@ -1068,21 +1110,74 @@ function observeComicImg(pg) {
   comicObserver.observe(img);
 }
 function comicPageHtml(chap, pg, i) {
-  return '<div class="comic-page"><figure><img data-comic="' + pg.src + '" alt="' + esc(chap.t) + '第' + (i + 1) + '页"><figcaption>第 ' + (i + 1) + ' 页</figcaption></figure></div>';
+  return '<div class="comic-page"><figure><img data-comic="' + pg.src + '" alt="' + esc(chap.t) + '第' + (i + 1) + '页" draggable="false"><figcaption>' + esc(chap.t) + ' · 第 ' + (i + 1) + ' 页</figcaption></figure></div>';
+}
+function comicReindex() {
+  document.querySelectorAll("#comicBody .comic-page").forEach((el, i) => { el.dataset.index = String(i); });
+}
+function comicChapterStart(ci) {
+  let start = 0;
+  for (let i = 0; i < ci && i < comicData.length; i++) start += (comicData[i].pages || []).length;
+  return start;
+}
+function updateComicUI() {
+  const flat = comicFlat();
+  comicTotal = flat.length;
+  if (comicIndex > flat.length - 1) comicIndex = Math.max(0, flat.length - 1);
+  const item = flat[comicIndex];
+  const chap = item ? comicData[item.ci] : null;
+  $("comicBarTitle").innerHTML = chap ? esc(chap.t) + "<span>" + esc(chap.s || "") + "</span>" : "漫画<span>救世主 2.0</span>";
+  $("comicPageLabel").textContent = item ? chap.t + " 第" + (item.pi + 1) + "/" + (chap.pages || []).length + "页 · 共" + flat.length + "页" : "";
+  const slider = $("comicProgress");
+  slider.max = String(Math.max(0, flat.length - 1));
+  slider.value = String(comicIndex);
+  $("comicModeBtn").textContent = comicMode === "paged" ? "条漫" : "翻页";
+  $("comicPrevChap").disabled = !item || item.ci <= 0;
+  $("comicNextChap").disabled = !item || item.ci >= comicData.length - 1;
+  document.querySelectorAll("#comicNav button").forEach((btn, i) => {
+    btn.classList.toggle("current", !!item && i === item.ci);
+  });
+  document.querySelectorAll("#comicBody .comic-page").forEach(el => {
+    el.classList.toggle("current", Number(el.dataset.index) === comicIndex);
+  });
 }
 function renderComicNav() {
   const nav = $("comicNav");
   nav.innerHTML = "";
   comicData.forEach((chap, i) => {
     const btn = document.createElement("button");
-    btn.textContent = chap.t + (chap.s ? " " + chap.s : "");
+    btn.innerHTML = "<b>" + esc(chap.t) + " " + esc(chap.s || "") + "</b><span>" + (chap.pages || []).length + "页</span>";
     btn.onclick = () => {
-      openComic();
-      const el = $("comicChap" + i);
-      if (el) el.scrollIntoView({behavior: "smooth", block: "start"});
+      closeComicDrawer();
+      setComicIndex(comicChapterStart(i), true);
     };
     nav.appendChild(btn);
   });
+  updateComicUI();
+}
+function resetComicZoom() {
+  comicZoom = 1;
+  comicZoomX = 0;
+  comicZoomY = 0;
+  document.querySelectorAll("#comicBody .comic-page figure").forEach(el => { el.style.transform = ""; });
+}
+function applyComicZoom() {
+  const el = document.querySelector('#comicBody .comic-page[data-index="' + comicIndex + '"] figure');
+  if (el) el.style.transform = comicZoom > 1 ? "translate(" + comicZoomX + "px," + comicZoomY + "px) scale(" + comicZoom + ")" : "";
+}
+function setComicIndex(index, scroll) {
+  const flat = comicFlat();
+  if (!flat.length) return;
+  const next = Math.max(0, Math.min(flat.length - 1, index));
+  if (next !== comicIndex) resetComicZoom();
+  comicIndex = next;
+  try { localStorage.setItem("douququComicPos", String(comicIndex)); } catch (e) {}
+  updateComicUI();
+  preloadComicAround(comicIndex);
+  if (scroll && comicMode === "strip") {
+    const el = document.querySelector('#comicBody .comic-page[data-index="' + comicIndex + '"]');
+    if (el && el.scrollIntoView) el.scrollIntoView({behavior: "auto", block: "start"});
+  }
 }
 function buildComic() {
   let htmlText = '<div class="comic-status" id="comicStatus">正在载入</div>';
@@ -1094,28 +1189,68 @@ function buildComic() {
     htmlText += "</section>";
   });
   $("comicBody").innerHTML = htmlText;
+  comicReindex();
   renderComicNav();
 }
+function applyComicMode() {
+  $("comicView").classList.toggle("paged", comicMode === "paged");
+  try { localStorage.setItem("douququComicMode", comicMode); } catch (e) {}
+  resetComicZoom();
+  updateComicUI();
+  preloadComicAround(comicIndex);
+  if (comicMode === "strip") {
+    const el = document.querySelector('#comicBody .comic-page[data-index="' + comicIndex + '"]');
+    if (el && el.scrollIntoView) el.scrollIntoView({behavior: "auto", block: "start"});
+  }
+}
+function showComicBars() {
+  $("comicView").classList.remove("bars-hidden");
+  clearTimeout(comicBarsTimer);
+  comicBarsTimer = setTimeout(() => {
+    if ($("comicView").classList.contains("show") && !$("comicDrawer").classList.contains("show")) $("comicView").classList.add("bars-hidden");
+  }, 3600);
+}
+function toggleComicBars() {
+  if ($("comicView").classList.contains("bars-hidden")) showComicBars();
+  else {
+    clearTimeout(comicBarsTimer);
+    $("comicView").classList.add("bars-hidden");
+  }
+}
+function openComicDrawer() {
+  renderComicNav();
+  $("comicDrawer").classList.add("show");
+  $("comicDrawerScrim").classList.add("show");
+  const cur = document.querySelector("#comicNav button.current");
+  if (cur && cur.scrollIntoView) cur.scrollIntoView({block: "center"});
+}
+function closeComicDrawer() {
+  $("comicDrawer").classList.remove("show");
+  $("comicDrawerScrim").classList.remove("show");
+}
 function loadComicPages() {
-  if (comicStarted) return;
+  if (comicStarted) {
+    preloadComicAround(comicIndex);
+    return;
+  }
   comicStarted = true;
-  const flat = comicFlatOf(comicData);
+  const flat = comicFlat();
   comicTotal = flat.length;
   const status = $("comicStatus");
-  if (status) status.textContent = "正在载入前两页";
+  if (status) status.textContent = "正在载入";
   if ("IntersectionObserver" in window) {
     comicObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           comicObserver.unobserve(entry.target);
-          const pg = comicFlatOf(comicData).find(item => item.src === entry.target.dataset.comic);
-          if (pg) loadOneComic(pg);
+          const item = comicFlat().find(it => it.pg.src === entry.target.dataset.comic);
+          if (item) loadOneComic(item.pg);
         }
       });
-    }, {root: $("comicView"), rootMargin: "900px 0px"});
+    }, {root: $("comicView"), rootMargin: "1400px 0px"});
   }
-  flat.slice(0, 2).forEach(pg => loadOneComic(pg));
-  flat.slice(2).forEach(pg => observeComicImg(pg));
+  preloadComicAround(comicIndex);
+  flat.forEach(item => observeComicImg(item.pg));
 }
 function showComicNotice(text, goLabel, target, reload) {
   $("comicNoticeText").textContent = text;
@@ -1135,8 +1270,14 @@ $("comicNoticeGo").onclick = () => {
   }
   openComic();
   if (comicNoticeTarget) {
-    const el = document.querySelector(comicNoticeTarget);
-    if (el) el.scrollIntoView({behavior: "smooth", block: "start"});
+    const chapMatch = String(comicNoticeTarget).match(/comicChap(\d+)/);
+    if (chapMatch) {
+      setComicIndex(comicChapterStart(Number(chapMatch[1])), true);
+      return;
+    }
+    const flat = comicFlat();
+    const idx = flat.findIndex(item => comicNoticeTarget.indexOf(item.pg.src) >= 0);
+    if (idx >= 0) setComicIndex(idx, true);
   }
 };
 $("comicNoticeClose").onclick = () => {
@@ -1148,11 +1289,11 @@ function applyComicUpdate(manifest) {
   const oldFlat = comicFlatOf(comicData);
   const newFlat = comicFlatOf(next);
   const newBySrc = {};
-  newFlat.forEach(pg => { newBySrc[pg.src] = pg; });
+  newFlat.forEach(item => { newBySrc[item.pg.src] = item.pg; });
   let replaced = next.length < comicData.length;
-  oldFlat.forEach(pg => {
-    const np = newBySrc[pg.src];
-    if (!np || np.n !== pg.n || (np.bytes || 0) !== (pg.bytes || 0)) replaced = true;
+  oldFlat.forEach(item => {
+    const np = newBySrc[item.pg.src];
+    if (!np || np.n !== item.pg.n || (np.bytes || 0) !== (item.pg.bytes || 0)) replaced = true;
   });
   comicData.forEach((chap, i) => {
     if (!next[i] || next[i].t !== chap.t || (next[i].s || "") !== (chap.s || "")) replaced = true;
@@ -1165,7 +1306,7 @@ function applyComicUpdate(manifest) {
     return;
   }
   const oldSrcs = {};
-  oldFlat.forEach(pg => { oldSrcs[pg.src] = true; });
+  oldFlat.forEach(item => { oldSrcs[item.pg.src] = true; });
   const addedChapters = [];
   let addedPages = 0;
   let firstTarget = null;
@@ -1201,12 +1342,14 @@ function applyComicUpdate(manifest) {
   comicData = next;
   comicVersion = manifest.version;
   comicTotal = newFlat.length;
+  comicReindex();
   renderComicNav();
   comicStatusText();
   if (comicStarted) {
-    newFlat.forEach(pg => {
-      if (!oldSrcs[pg.src]) observeComicImg(pg);
+    newFlat.forEach(item => {
+      if (!oldSrcs[item.pg.src]) observeComicImg(item.pg);
     });
+    preloadComicAround(comicIndex);
   }
   if (addedChapters.length === 1) {
     showComicNotice("漫画更新了：新增" + addedChapters[0].t + "，已同步，往下划就能看", "去看", firstTarget, false);
@@ -1236,14 +1379,152 @@ function openComic() {
     buildComic();
   }
   $("comicView").classList.add("show");
+  applyComicMode();
   loadComicPages();
+  setComicIndex(comicIndex, true);
+  showComicBars();
 }
 function closeComic() {
+  closeComicDrawer();
   $("comicView").classList.remove("show");
   toast("点屏幕中间，弹出菜单");
 }
 $("btnComic").onclick = openComic;
 $("comicClose").onclick = closeComic;
+$("comicTocBtn").onclick = openComicDrawer;
+$("comicDrawerScrim").onclick = closeComicDrawer;
+$("comicModeBtn").onclick = () => {
+  comicMode = comicMode === "paged" ? "strip" : "paged";
+  applyComicMode();
+  showComicBars();
+  toast(comicMode === "paged" ? "翻页模式，点左右翻页" : "条漫模式，上下滚动");
+};
+$("comicPrevChap").onclick = () => {
+  const item = comicFlat()[comicIndex];
+  if (item && item.ci > 0) setComicIndex(comicChapterStart(item.ci - 1), true);
+  showComicBars();
+};
+$("comicNextChap").onclick = () => {
+  const item = comicFlat()[comicIndex];
+  if (item && item.ci < comicData.length - 1) setComicIndex(comicChapterStart(item.ci + 1), true);
+  showComicBars();
+};
+$("comicProgress").addEventListener("input", e => {
+  setComicIndex(Number(e.target.value), true);
+  showComicBars();
+});
+let comicScrollTick = false;
+$("comicView").addEventListener("scroll", () => {
+  if (comicMode !== "strip" || comicScrollTick) return;
+  comicScrollTick = true;
+  requestAnimationFrame(() => {
+    comicScrollTick = false;
+    const view = $("comicView");
+    const mid = view.scrollTop + view.clientHeight * 0.45;
+    let best = comicIndex;
+    document.querySelectorAll("#comicBody .comic-page").forEach(el => {
+      if (el.offsetTop <= mid) best = Number(el.dataset.index);
+    });
+    if (best !== comicIndex) setComicIndex(best, false);
+  });
+}, {passive: true});
+let comicTapTimer = 0;
+let comicLastTap = 0;
+$("comicView").addEventListener("click", e => {
+  if (e.target.closest("button,input,#comicDrawer,#comicDrawerScrim,#comicNotice")) return;
+  const now = Date.now();
+  if (now - comicLastTap < 320) {
+    clearTimeout(comicTapTimer);
+    comicLastTap = 0;
+    if (comicZoom > 1) resetComicZoom();
+    else {
+      comicZoom = 2.2;
+      comicZoomX = 0;
+      comicZoomY = 0;
+      applyComicZoom();
+    }
+    return;
+  }
+  comicLastTap = now;
+  const x = e.clientX;
+  const w = window.innerWidth || 1;
+  comicTapTimer = setTimeout(() => {
+    if (comicZoom > 1) return;
+    if (comicMode === "paged" && x < w * 0.3) {
+      setComicIndex(comicIndex - 1, false);
+      showComicBars();
+    } else if (comicMode === "paged" && x > w * 0.7) {
+      setComicIndex(comicIndex + 1, false);
+      showComicBars();
+    } else {
+      toggleComicBars();
+    }
+  }, 330);
+});
+let comicTouchX = 0;
+let comicTouchY = 0;
+$("comicView").addEventListener("touchstart", e => {
+  if (e.touches.length === 1) {
+    comicTouchX = e.touches[0].clientX;
+    comicTouchY = e.touches[0].clientY;
+  }
+}, {passive: true});
+$("comicView").addEventListener("touchend", e => {
+  if (comicMode !== "paged" || comicZoom > 1 || !e.changedTouches.length) return;
+  const dx = e.changedTouches[0].clientX - comicTouchX;
+  const dy = e.changedTouches[0].clientY - comicTouchY;
+  if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    setComicIndex(comicIndex + (dx < 0 ? 1 : -1), false);
+    showComicBars();
+  }
+}, {passive: true});
+const comicPointers = new Map();
+let comicPinchDist = 0;
+let comicDragX = 0;
+let comicDragY = 0;
+$("comicView").addEventListener("pointerdown", e => {
+  comicPointers.set(e.pointerId, {x: e.clientX, y: e.clientY});
+  comicDragX = e.clientX;
+  comicDragY = e.clientY;
+  if (comicPointers.size === 2) {
+    const pts = Array.from(comicPointers.values());
+    comicPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+  }
+});
+$("comicView").addEventListener("pointermove", e => {
+  if (!comicPointers.has(e.pointerId)) return;
+  comicPointers.set(e.pointerId, {x: e.clientX, y: e.clientY});
+  if (comicPointers.size === 2) {
+    const pts = Array.from(comicPointers.values());
+    const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    if (comicPinchDist > 0) {
+      comicZoom = Math.max(1, Math.min(4, comicZoom * dist / comicPinchDist));
+      if (comicZoom <= 1.02) resetComicZoom();
+      else applyComicZoom();
+    }
+    comicPinchDist = dist;
+    return;
+  }
+  if (comicZoom > 1 && comicPointers.size === 1) {
+    comicZoomX += e.clientX - comicDragX;
+    comicZoomY += e.clientY - comicDragY;
+    applyComicZoom();
+  }
+  comicDragX = e.clientX;
+  comicDragY = e.clientY;
+});
+const comicPointerEnd = e => {
+  comicPointers.delete(e.pointerId);
+  if (comicPointers.size < 2) comicPinchDist = 0;
+};
+$("comicView").addEventListener("pointerup", comicPointerEnd);
+$("comicView").addEventListener("pointercancel", comicPointerEnd);
+document.addEventListener("keydown", e => {
+  if (!$("comicView").classList.contains("show")) return;
+  if (e.key === "ArrowRight" || e.key === "PageDown") setComicIndex(comicIndex + 1, comicMode === "strip");
+  if (e.key === "ArrowLeft" || e.key === "PageUp") setComicIndex(comicIndex - 1, comicMode === "strip");
+  if (e.key === "Escape") closeComicDrawer();
+});
 setInterval(checkComicUpdate, 60000);
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) checkComicUpdate();
