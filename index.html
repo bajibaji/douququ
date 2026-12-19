@@ -243,6 +243,16 @@ h2.chapter-title{font-size:25px;line-height:1.45;margin:10px 0 8px;font-weight:7
 .comic-page img{display:block;width:100%;height:auto;aspect-ratio:1024/1440;object-fit:cover;background:#211a12}
 .comic-page figcaption{padding:9px 12px;color:#cbb98f;font-size:13px;letter-spacing:.15em;text-align:center}
 .comic-status{max-width:720px;margin:0 auto 14px;text-align:center;color:#a68f68;font-size:13px;letter-spacing:.1em}
+.comic-nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;max-width:720px;margin:0 auto 6px;padding:8px 2px;background:rgba(20,16,12,.94);scrollbar-width:none}
+.comic-nav::-webkit-scrollbar{display:none}
+.comic-nav button{flex:0 0 auto;background:#211a12;color:#e8dcc4;border:1px solid #6b532f;border-radius:999px;padding:8px 14px;font-size:14px;letter-spacing:.06em;cursor:pointer}
+.comic-nav button:active{background:#3a2c18}
+.comic-chapter{scroll-margin-top:64px}
+#comicNotice{position:fixed;left:50%;transform:translate(-50%,140%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:130;width:min(680px,calc(100vw - 24px));display:flex;align-items:center;gap:10px;background:#241b10;color:#f0e2c4;border:1px solid #a67c3d;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.45;box-shadow:0 10px 32px rgba(0,0,0,.55);transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+#comicNotice.show{transform:translate(-50%,0)}
+#comicNotice span{flex:1}
+#comicNotice button{flex:0 0 auto;background:#a67c3d;color:#171008;border:0;border-radius:8px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer}
+#comicNotice .notice-close{background:transparent;color:#cbb98f;padding:6px 8px;font-size:18px;font-weight:400}
 </style>
 </head>
 <body data-theme="black" data-font="serif">
@@ -308,8 +318,10 @@ h2.chapter-title{font-size:25px;line-height:1.45;margin:10px 0 8px;font-weight:7
 </section>
 <section id="comicView" aria-label="漫画">
 <div class="comic-head"><b>漫画</b><span>救世主 2.0</span><button class="drama-close" id="comicClose">看文字小说</button></div>
+<div class="comic-nav" id="comicNav"></div>
 <div id="comicBody"></div>
 </section>
+<div id="comicNotice" role="status"><span id="comicNoticeText"></span><button id="comicNoticeGo">去看</button><button class="notice-close" id="comicNoticeClose" aria-label="关闭">×</button></div>
 <div id="scrim"></div>
 <aside id="drawer">
 <div class="dhead"><b>救世主 2.0</b><span id="drawerSub"></span></div>
@@ -369,6 +381,7 @@ const CHAPTERS = [{"t": "第一章 别让他开门", "s": "", "h": "<p>我醒的
 const LATEST = "第三章 红色盒子";
 const DRAMA = [{"t": "第一集", "s": "先别问我叫什么", "src": "drama/ep01.b64", "n": 8}, {"t": "第三集", "s": "死人先别签字·未完待补结尾", "src": "drama/ep03.b64", "n": 9}];
 const COMIC = [{"t": "第一章", "s": "别让他开门", "pages": [{"src": "comic/ch01/page-01.b64", "n": 1, "sizes": [147732], "bytes": 147732}, {"src": "comic/ch01/page-02.b64", "n": 1, "sizes": [148664], "bytes": 148664}, {"src": "comic/ch01/page-03.b64", "n": 1, "sizes": [137048], "bytes": 137048}, {"src": "comic/ch01/page-04.b64", "n": 1, "sizes": [193148], "bytes": 193148}, {"src": "comic/ch01/page-05.b64", "n": 1, "sizes": [178672], "bytes": 178672}, {"src": "comic/ch01/page-06.b64", "n": 1, "sizes": [177528], "bytes": 177528}, {"src": "comic/ch01/page-07.b64", "n": 1, "sizes": [170920], "bytes": 170920}]}, {"t": "第二章", "s": "身份待核", "pages": [{"src": "comic/ch02/page-01.b64", "n": 1, "sizes": [193940], "bytes": 193940}, {"src": "comic/ch02/page-02.b64", "n": 1, "sizes": [160800], "bytes": 160800}, {"src": "comic/ch02/page-03.b64", "n": 1, "sizes": [174284], "bytes": 174284}, {"src": "comic/ch02/page-04.b64", "n": 1, "sizes": [191776], "bytes": 191776}, {"src": "comic/ch02/page-05.b64", "n": 1, "sizes": [142632], "bytes": 142632}, {"src": "comic/ch02/page-06.b64", "n": 1, "sizes": [168680], "bytes": 168680}, {"src": "comic/ch02/page-07.b64", "n": 1, "sizes": [136352], "bytes": 136352}]}];
+const COMIC_VERSION = "c9199c76b7a9279c-14";
 const $ = id => document.getElementById(id);
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
@@ -1014,58 +1027,213 @@ async function comicPageUrl(pg) {
 let comicStarted = false;
 let comicLoaded = 0;
 let comicTotal = 0;
+let comicData = COMIC;
+let comicVersion = COMIC_VERSION;
+let comicObserver = null;
+let comicChecking = false;
+let comicDismissedVersion = "";
+let comicNoticeTarget = null;
+let comicNoticeReload = false;
+function comicFlatOf(chapters) {
+  const flat = [];
+  chapters.forEach(chap => (chap.pages || []).forEach(pg => flat.push(pg)));
+  return flat;
+}
+function comicStatusText() {
+  const status = $("comicStatus");
+  if (!status) return;
+  status.textContent = comicLoaded >= comicTotal ? "漫画共 " + comicTotal + " 页，已全部载入" : "已载入 " + comicLoaded + " / " + comicTotal + " 页，往下划继续载入";
+}
 async function loadOneComic(pg) {
   const img = document.querySelector('img[data-comic="' + pg.src + '"]');
-  if (!img || img.src) return;
+  if (!img || img.src || img.dataset.loading) return;
+  img.dataset.loading = "1";
   try {
     img.src = await comicPageUrl(pg);
     comicLoaded += 1;
-    const status = $("comicStatus");
-    if (status) status.textContent = comicLoaded >= comicTotal ? "漫画共 " + comicTotal + " 页，已全部载入" : "已载入 " + comicLoaded + " / " + comicTotal + " 页，往下划继续载入";
+    comicStatusText();
   } catch (e) {
+    delete img.dataset.loading;
     const status = $("comicStatus");
     if (status) status.textContent = "有页没载入，检查网络后重新打开漫画";
   }
 }
+function observeComicImg(pg) {
+  const img = document.querySelector('img[data-comic="' + pg.src + '"]');
+  if (!img || img.src) return;
+  if (!comicObserver) {
+    loadOneComic(pg);
+    return;
+  }
+  comicObserver.observe(img);
+}
+function comicPageHtml(chap, pg, i) {
+  return '<div class="comic-page"><figure><img data-comic="' + pg.src + '" alt="' + esc(chap.t) + '第' + (i + 1) + '页"><figcaption>第 ' + (i + 1) + ' 页</figcaption></figure></div>';
+}
+function renderComicNav() {
+  const nav = $("comicNav");
+  nav.innerHTML = "";
+  comicData.forEach((chap, i) => {
+    const btn = document.createElement("button");
+    btn.textContent = chap.t + (chap.s ? " " + chap.s : "");
+    btn.onclick = () => {
+      openComic();
+      const el = $("comicChap" + i);
+      if (el) el.scrollIntoView({behavior: "smooth", block: "start"});
+    };
+    nav.appendChild(btn);
+  });
+}
+function buildComic() {
+  let htmlText = '<div class="comic-status" id="comicStatus">正在载入</div>';
+  comicData.forEach((chap, ci) => {
+    htmlText += '<section class="comic-chapter" id="comicChap' + ci + '"><div class="comic-title">' + esc(chap.t) + '<span>' + esc(chap.s || "") + '</span></div>';
+    (chap.pages || []).forEach((pg, i) => {
+      htmlText += comicPageHtml(chap, pg, i);
+    });
+    htmlText += "</section>";
+  });
+  $("comicBody").innerHTML = htmlText;
+  renderComicNav();
+}
 function loadComicPages() {
   if (comicStarted) return;
   comicStarted = true;
-  const flat = [];
-  COMIC.forEach(chap => chap.pages.forEach(pg => flat.push(pg)));
+  const flat = comicFlatOf(comicData);
   comicTotal = flat.length;
   const status = $("comicStatus");
   if (status) status.textContent = "正在载入前两页";
+  if ("IntersectionObserver" in window) {
+    comicObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          comicObserver.unobserve(entry.target);
+          const pg = comicFlatOf(comicData).find(item => item.src === entry.target.dataset.comic);
+          if (pg) loadOneComic(pg);
+        }
+      });
+    }, {root: $("comicView"), rootMargin: "900px 0px"});
+  }
   flat.slice(0, 2).forEach(pg => loadOneComic(pg));
-  const rest = flat.slice(2);
-  if (!("IntersectionObserver" in window)) {
-    rest.forEach(pg => loadOneComic(pg));
+  flat.slice(2).forEach(pg => observeComicImg(pg));
+}
+function showComicNotice(text, goLabel, target, reload) {
+  $("comicNoticeText").textContent = text;
+  $("comicNoticeGo").textContent = goLabel;
+  comicNoticeTarget = target;
+  comicNoticeReload = !!reload;
+  $("comicNotice").classList.add("show");
+}
+function hideComicNotice() {
+  $("comicNotice").classList.remove("show");
+}
+$("comicNoticeGo").onclick = () => {
+  hideComicNotice();
+  if (comicNoticeReload) {
+    location.reload();
     return;
   }
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        observer.unobserve(entry.target);
-        const pg = flat.find(item => item.src === entry.target.dataset.comic);
-        if (pg) loadOneComic(pg);
-      }
-    });
-  }, {root: $("comicView"), rootMargin: "900px 0px"});
-  rest.forEach(pg => {
-    const img = document.querySelector('img[data-comic="' + pg.src + '"]');
-    if (img) observer.observe(img);
+  openComic();
+  if (comicNoticeTarget) {
+    const el = document.querySelector(comicNoticeTarget);
+    if (el) el.scrollIntoView({behavior: "smooth", block: "start"});
+  }
+};
+$("comicNoticeClose").onclick = () => {
+  comicDismissedVersion = comicVersion;
+  hideComicNotice();
+};
+function applyComicUpdate(manifest) {
+  const next = manifest.chapters;
+  const oldFlat = comicFlatOf(comicData);
+  const newFlat = comicFlatOf(next);
+  const newBySrc = {};
+  newFlat.forEach(pg => { newBySrc[pg.src] = pg; });
+  let replaced = next.length < comicData.length;
+  oldFlat.forEach(pg => {
+    const np = newBySrc[pg.src];
+    if (!np || np.n !== pg.n || (np.bytes || 0) !== (pg.bytes || 0)) replaced = true;
   });
+  comicData.forEach((chap, i) => {
+    if (!next[i] || next[i].t !== chap.t || (next[i].s || "") !== (chap.s || "")) replaced = true;
+  });
+  if (replaced) {
+    if (manifest.version !== comicDismissedVersion) {
+      comicVersion = manifest.version;
+      showComicNotice("漫画有新更新，点这里刷新查看", "刷新", null, true);
+    }
+    return;
+  }
+  const oldSrcs = {};
+  oldFlat.forEach(pg => { oldSrcs[pg.src] = true; });
+  const addedChapters = [];
+  let addedPages = 0;
+  let firstTarget = null;
+  if (!comicBuilt) {
+    comicBuilt = true;
+    buildComic();
+  }
+  next.forEach((chap, ci) => {
+    if (ci >= comicData.length) {
+      addedChapters.push(chap);
+      const section = document.createElement("section");
+      section.className = "comic-chapter";
+      section.id = "comicChap" + ci;
+      let htmlText = '<div class="comic-title">' + esc(chap.t) + '<span>' + esc(chap.s || "") + '</span></div>';
+      (chap.pages || []).forEach((pg, i) => {
+        htmlText += comicPageHtml(chap, pg, i);
+        addedPages += 1;
+      });
+      section.innerHTML = htmlText;
+      $("comicBody").appendChild(section);
+      if (!firstTarget) firstTarget = "#comicChap" + ci;
+    } else {
+      const section = $("comicChap" + ci);
+      (chap.pages || []).forEach((pg, i) => {
+        if (!oldSrcs[pg.src]) {
+          addedPages += 1;
+          if (section) section.insertAdjacentHTML("beforeend", comicPageHtml(chap, pg, i));
+          if (!firstTarget) firstTarget = 'img[data-comic="' + pg.src + '"]';
+        }
+      });
+    }
+  });
+  comicData = next;
+  comicVersion = manifest.version;
+  comicTotal = newFlat.length;
+  renderComicNav();
+  comicStatusText();
+  if (comicStarted) {
+    newFlat.forEach(pg => {
+      if (!oldSrcs[pg.src]) observeComicImg(pg);
+    });
+  }
+  if (addedChapters.length === 1) {
+    showComicNotice("漫画更新了：新增" + addedChapters[0].t + "，已同步，往下划就能看", "去看", firstTarget, false);
+  } else if (addedChapters.length > 1) {
+    showComicNotice("漫画更新了：新增" + addedChapters.length + "章，已同步，往下划就能看", "去看", firstTarget, false);
+  } else if (addedPages > 0) {
+    showComicNotice("漫画更新了：新增" + addedPages + "页，已同步，往下划就能看", "去看", firstTarget, false);
+  }
+}
+async function checkComicUpdate() {
+  if (comicChecking) return;
+  comicChecking = true;
+  try {
+    const res = await fetch("comic-manifest.json?t=" + Date.now(), {cache: "no-store"});
+    if (!res.ok) return;
+    const manifest = await res.json();
+    if (!manifest || !manifest.version || manifest.version === comicVersion || !Array.isArray(manifest.chapters)) return;
+    applyComicUpdate(manifest);
+  } catch (e) {
+  } finally {
+    comicChecking = false;
+  }
 }
 function openComic() {
   if (!comicBuilt) {
     comicBuilt = true;
-    let htmlText = '<div class="comic-status" id="comicStatus">正在载入</div>';
-    COMIC.forEach(chap => {
-      htmlText += '<div class="comic-title">' + esc(chap.t) + '<span>' + esc(chap.s || "") + '</span></div>';
-      chap.pages.forEach((pg, i) => {
-        htmlText += '<div class="comic-page"><figure><img data-comic="' + pg.src + '" alt="' + esc(chap.t) + '第' + (i + 1) + '页"><figcaption>第 ' + (i + 1) + ' 页</figcaption></figure></div>';
-      });
-    });
-    $("comicBody").innerHTML = htmlText;
+    buildComic();
   }
   $("comicView").classList.add("show");
   loadComicPages();
@@ -1076,6 +1244,11 @@ function closeComic() {
 }
 $("btnComic").onclick = openComic;
 $("comicClose").onclick = closeComic;
+setInterval(checkComicUpdate, 60000);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) checkComicUpdate();
+});
+setTimeout(checkComicUpdate, 3000);
 $("btnDrama").onclick = openDrama;
 $("dramaClose").onclick = closeDrama;
 $("knobCh").onclick = () => tuneChannel(dramaCh + 1, true);
@@ -1163,7 +1336,7 @@ document.addEventListener("touchstart", e => {
   touchX = t.clientX; touchY = t.clientY; touchT = Date.now(); moved = false; longFired = false;
   const el = paraOf(e);
   clearTimeout(longTimer);
-  if (e.target.closest && e.target.closest("button, a, input, #bottombar, #topbar, #drawer, #sheet, #actionSheet, #scrim, #dramaView")) clearTimeout(tapTimer);
+  if (e.target.closest && e.target.closest("button, a, input, #bottombar, #topbar, #drawer, #sheet, #actionSheet, #scrim, #dramaView, #comicView, #comicNotice")) clearTimeout(tapTimer);
   if (el && current >= 0) {
     longTimer = setTimeout(() => {
       if (!moved) {
@@ -1197,7 +1370,7 @@ document.addEventListener("touchend", e => {
   }
   if (moved || Date.now() - touchT > 350) return;
   if (panelOpen) return;
-  if (e.target.closest("button, a, input, #bottombar, #topbar, #drawer, #sheet, #actionSheet, #scrim, #dramaView")) return;
+  if (e.target.closest("button, a, input, #bottombar, #topbar, #drawer, #sheet, #actionSheet, #scrim, #dramaView, #comicView, #comicNotice")) return;
   e.preventDefault();
   const el = paraOf(e);
   const now = Date.now();
@@ -1221,7 +1394,7 @@ document.addEventListener("touchend", e => {
 }, {passive: false});
 document.addEventListener("click", e => {
   if (Date.now() - lastTouchEndT < 800) return;
-  if (e.target.closest("button, a, input, #bottombar, #topbar, #drawer, #sheet, #actionSheet, #dramaView")) return;
+  if (e.target.closest("button, a, input, #bottombar, #topbar, #drawer, #sheet, #actionSheet, #dramaView, #comicView, #comicNotice")) return;
   const w = window.innerWidth;
   if (current < 0) { setBars(!barsOn); return; }
   if (e.clientX < w * 0.3) pageTurn(-1);

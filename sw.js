@@ -1,4 +1,4 @@
-const CACHE = "douququ-2ce587a2f550";
+const CACHE = "douququ-34cd58c16407";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -10,6 +10,18 @@ self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
   const isPage = e.request.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("index.html");
+  if (url.pathname.endsWith("comic-manifest.json")) {
+    e.respondWith(fetch(e.request, {cache: "no-store"}));
+    return;
+  }
+  if (url.pathname.includes("/comic/") && url.pathname.endsWith(".txt")) {
+    e.respondWith(fetch(e.request).then(res => {
+      const copy = res.clone();
+      caches.open(CACHE).then(c => c.put(e.request, copy));
+      return res;
+    }).catch(() => caches.match(e.request)));
+    return;
+  }
   if (isPage) {
     e.respondWith(fetch(e.request).then(res => {
       const copy = res.clone();

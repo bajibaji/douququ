@@ -1,0 +1,130 @@
+{
+  "version": "c9199c76b7a9279c-14",
+  "totalPages": 14,
+  "chapters": [
+    {
+      "t": "第一章",
+      "s": "别让他开门",
+      "pages": [
+        {
+          "src": "comic/ch01/page-01.b64",
+          "n": 1,
+          "sizes": [
+            147732
+          ],
+          "bytes": 147732
+        },
+        {
+          "src": "comic/ch01/page-02.b64",
+          "n": 1,
+          "sizes": [
+            148664
+          ],
+          "bytes": 148664
+        },
+        {
+          "src": "comic/ch01/page-03.b64",
+          "n": 1,
+          "sizes": [
+            137048
+          ],
+          "bytes": 137048
+        },
+        {
+          "src": "comic/ch01/page-04.b64",
+          "n": 1,
+          "sizes": [
+            193148
+          ],
+          "bytes": 193148
+        },
+        {
+          "src": "comic/ch01/page-05.b64",
+          "n": 1,
+          "sizes": [
+            178672
+          ],
+          "bytes": 178672
+        },
+        {
+          "src": "comic/ch01/page-06.b64",
+          "n": 1,
+          "sizes": [
+            177528
+          ],
+          "bytes": 177528
+        },
+        {
+          "src": "comic/ch01/page-07.b64",
+          "n": 1,
+          "sizes": [
+            170920
+          ],
+          "bytes": 170920
+        }
+      ]
+    },
+    {
+      "t": "第二章",
+      "s": "身份待核",
+      "pages": [
+        {
+          "src": "comic/ch02/page-01.b64",
+          "n": 1,
+          "sizes": [
+            193940
+          ],
+          "bytes": 193940
+        },
+        {
+          "src": "comic/ch02/page-02.b64",
+          "n": 1,
+          "sizes": [
+            160800
+          ],
+          "bytes": 160800
+        },
+        {
+          "src": "comic/ch02/page-03.b64",
+          "n": 1,
+          "sizes": [
+            174284
+          ],
+          "bytes": 174284
+        },
+        {
+          "src": "comic/ch02/page-04.b64",
+          "n": 1,
+          "sizes": [
+            191776
+          ],
+          "bytes": 191776
+        },
+        {
+          "src": "comic/ch02/page-05.b64",
+          "n": 1,
+          "sizes": [
+            142632
+          ],
+          "bytes": 142632
+        },
+        {
+          "src": "comic/ch02/page-06.b64",
+          "n": 1,
+          "sizes": [
+            168680
+          ],
+          "bytes": 168680
+        },
+        {
+          "src": "comic/ch02/page-07.b64",
+          "n": 1,
+          "sizes": [
+            136352
+          ],
+          "bytes": 136352
+        }
+      ]
+    }
+  ]
+}
