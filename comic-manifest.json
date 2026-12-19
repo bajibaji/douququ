@@ -1,5 +1,5 @@
 {
-  "version": "c9c8c89175b7c318-33",
+  "version": "615ab41897af5db9-33",
   "totalPages": 33,
   "chapters": [
     {
@@ -274,9 +274,9 @@
           "src": "comic/ch05/page-03.b64",
           "n": 1,
           "sizes": [
-            155776
+            189716
           ],
-          "bytes": 155776
+          "bytes": 189716
         },
         {
           "src": "comic/ch05/page-04.b64",
