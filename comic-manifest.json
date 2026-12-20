@@ -1,5 +1,5 @@
 {
-  "version": "b45a385eece23b7d-324",
+  "version": "b2fbf5cae67de082-324",
   "totalPages": 324,
   "chapters": [
     {
@@ -3160,145 +3160,145 @@
               "src": "comic/kx-ch11/page-01.b64",
               "n": 1,
               "sizes": [
-                163052
+                180868
               ],
-              "bytes": 163052
+              "bytes": 180868
             },
             {
               "src": "comic/kx-ch11/page-02.b64",
               "n": 1,
               "sizes": [
-                134372
+                127724
               ],
-              "bytes": 134372
+              "bytes": 127724
             },
             {
               "src": "comic/kx-ch11/page-03.b64",
               "n": 1,
               "sizes": [
-                174332
+                149836
               ],
-              "bytes": 174332
+              "bytes": 149836
             },
             {
               "src": "comic/kx-ch11/page-04.b64",
               "n": 1,
               "sizes": [
-                169084
+                127912
               ],
-              "bytes": 169084
+              "bytes": 127912
             },
             {
               "src": "comic/kx-ch11/page-05.b64",
               "n": 1,
               "sizes": [
-                148144
+                127184
               ],
-              "bytes": 148144
+              "bytes": 127184
             },
             {
               "src": "comic/kx-ch11/page-06.b64",
               "n": 1,
               "sizes": [
-                148320
+                93744
               ],
-              "bytes": 148320
+              "bytes": 93744
             },
             {
               "src": "comic/kx-ch11/page-07.b64",
               "n": 1,
               "sizes": [
-                148480
+                154204
               ],
-              "bytes": 148480
+              "bytes": 154204
             },
             {
               "src": "comic/kx-ch11/page-08.b64",
               "n": 1,
               "sizes": [
-                184624
+                133968
               ],
-              "bytes": 184624
+              "bytes": 133968
             },
             {
               "src": "comic/kx-ch11/page-09.b64",
               "n": 1,
               "sizes": [
-                134112
+                115452
               ],
-              "bytes": 134112
+              "bytes": 115452
             },
             {
               "src": "comic/kx-ch11/page-10.b64",
               "n": 1,
               "sizes": [
-                187144
+                135656
               ],
-              "bytes": 187144
+              "bytes": 135656
             },
             {
               "src": "comic/kx-ch11/page-11.b64",
               "n": 1,
               "sizes": [
-                119392
+                100120
               ],
-              "bytes": 119392
+              "bytes": 100120
             },
             {
               "src": "comic/kx-ch11/page-12.b64",
               "n": 1,
               "sizes": [
-                196536
+                173384
               ],
-              "bytes": 196536
+              "bytes": 173384
             },
             {
               "src": "comic/kx-ch11/page-13.b64",
               "n": 1,
               "sizes": [
-                171868
+                127964
               ],
-              "bytes": 171868
+              "bytes": 127964
             },
             {
               "src": "comic/kx-ch11/page-14.b64",
               "n": 1,
               "sizes": [
-                178752
+                162344
               ],
-              "bytes": 178752
+              "bytes": 162344
             },
             {
               "src": "comic/kx-ch11/page-15.b64",
               "n": 1,
               "sizes": [
-                207548
+                145384
               ],
-              "bytes": 207548
+              "bytes": 145384
             },
             {
               "src": "comic/kx-ch11/page-16.b64",
               "n": 1,
               "sizes": [
-                217360
+                141516
               ],
-              "bytes": 217360
+              "bytes": 141516
             },
             {
               "src": "comic/kx-ch11/page-17.b64",
               "n": 1,
               "sizes": [
-                149692
+                111008
               ],
-              "bytes": 149692
+              "bytes": 111008
             },
             {
               "src": "comic/kx-ch11/page-18.b64",
               "n": 1,
               "sizes": [
-                165616
+                103232
               ],
-              "bytes": 165616
+              "bytes": 103232
             }
           ]
         },
@@ -3310,121 +3310,121 @@
               "src": "comic/kx-ch12/page-01.b64",
               "n": 1,
               "sizes": [
-                197420
+                186752
               ],
-              "bytes": 197420
+              "bytes": 186752
             },
             {
               "src": "comic/kx-ch12/page-02.b64",
               "n": 1,
               "sizes": [
-                188208
+                198904
               ],
-              "bytes": 188208
+              "bytes": 198904
             },
             {
               "src": "comic/kx-ch12/page-03.b64",
               "n": 1,
               "sizes": [
-                195828
+                192860
               ],
-              "bytes": 195828
+              "bytes": 192860
             },
             {
               "src": "comic/kx-ch12/page-04.b64",
               "n": 1,
               "sizes": [
-                197356
+                197496
               ],
-              "bytes": 197356
+              "bytes": 197496
             },
             {
               "src": "comic/kx-ch12/page-05.b64",
               "n": 1,
               "sizes": [
-                227000
+                218364
               ],
-              "bytes": 227000
+              "bytes": 218364
             },
             {
               "src": "comic/kx-ch12/page-06.b64",
               "n": 1,
               "sizes": [
-                222392
+                197640
               ],
-              "bytes": 222392
+              "bytes": 197640
             },
             {
               "src": "comic/kx-ch12/page-07.b64",
               "n": 1,
               "sizes": [
-                232308
+                235320
               ],
-              "bytes": 232308
+              "bytes": 235320
             },
             {
               "src": "comic/kx-ch12/page-08.b64",
               "n": 1,
               "sizes": [
-                187264
+                194536
               ],
-              "bytes": 187264
+              "bytes": 194536
             },
             {
               "src": "comic/kx-ch12/page-09.b64",
               "n": 1,
               "sizes": [
-                189792
+                187016
               ],
-              "bytes": 189792
+              "bytes": 187016
             },
             {
               "src": "comic/kx-ch12/page-10.b64",
               "n": 1,
               "sizes": [
-                206120
+                180524
               ],
-              "bytes": 206120
+              "bytes": 180524
             },
             {
               "src": "comic/kx-ch12/page-11.b64",
               "n": 1,
               "sizes": [
-                179248
+                188504
               ],
-              "bytes": 179248
+              "bytes": 188504
             },
             {
               "src": "comic/kx-ch12/page-12.b64",
               "n": 1,
               "sizes": [
-                227260
+                210844
               ],
-              "bytes": 227260
+              "bytes": 210844
             },
             {
               "src": "comic/kx-ch12/page-13.b64",
               "n": 1,
               "sizes": [
-                181632
+                179120
               ],
-              "bytes": 181632
+              "bytes": 179120
             },
             {
               "src": "comic/kx-ch12/page-14.b64",
               "n": 1,
               "sizes": [
-                213864
+                197552
               ],
-              "bytes": 213864
+              "bytes": 197552
             },
             {
               "src": "comic/kx-ch12/page-15.b64",
               "n": 1,
               "sizes": [
-                194016
+                201712
               ],
-              "bytes": 194016
+              "bytes": 201712
             }
           ]
         },
@@ -3436,137 +3436,137 @@
               "src": "comic/kx-ch13/page-01.b64",
               "n": 1,
               "sizes": [
-                152628
+                155136
               ],
-              "bytes": 152628
+              "bytes": 155136
             },
             {
               "src": "comic/kx-ch13/page-02.b64",
               "n": 1,
               "sizes": [
-                172312
+                171580
               ],
-              "bytes": 172312
+              "bytes": 171580
             },
             {
               "src": "comic/kx-ch13/page-03.b64",
               "n": 1,
               "sizes": [
-                181212
+                159916
               ],
-              "bytes": 181212
+              "bytes": 159916
             },
             {
               "src": "comic/kx-ch13/page-04.b64",
               "n": 1,
               "sizes": [
-                175640
+                176348
               ],
-              "bytes": 175640
+              "bytes": 176348
             },
             {
               "src": "comic/kx-ch13/page-05.b64",
               "n": 1,
               "sizes": [
-                155064
+                126484
               ],
-              "bytes": 155064
+              "bytes": 126484
             },
             {
               "src": "comic/kx-ch13/page-06.b64",
               "n": 1,
               "sizes": [
-                180040
+                179344
               ],
-              "bytes": 180040
+              "bytes": 179344
             },
             {
               "src": "comic/kx-ch13/page-07.b64",
               "n": 1,
               "sizes": [
-                203136
+                163080
               ],
-              "bytes": 203136
+              "bytes": 163080
             },
             {
               "src": "comic/kx-ch13/page-08.b64",
               "n": 1,
               "sizes": [
-                177752
+                173364
               ],
-              "bytes": 177752
+              "bytes": 173364
             },
             {
               "src": "comic/kx-ch13/page-09.b64",
               "n": 1,
               "sizes": [
-                170184
+                181480
               ],
-              "bytes": 170184
+              "bytes": 181480
             },
             {
               "src": "comic/kx-ch13/page-10.b64",
               "n": 1,
               "sizes": [
-                180912
+                180264
               ],
-              "bytes": 180912
+              "bytes": 180264
             },
             {
               "src": "comic/kx-ch13/page-11.b64",
               "n": 1,
               "sizes": [
-                171008
+                176224
               ],
-              "bytes": 171008
+              "bytes": 176224
             },
             {
               "src": "comic/kx-ch13/page-12.b64",
               "n": 1,
               "sizes": [
-                173056
+                148444
               ],
-              "bytes": 173056
+              "bytes": 148444
             },
             {
               "src": "comic/kx-ch13/page-13.b64",
               "n": 1,
               "sizes": [
-                181448
+                162968
               ],
-              "bytes": 181448
+              "bytes": 162968
             },
             {
               "src": "comic/kx-ch13/page-14.b64",
               "n": 1,
               "sizes": [
-                173616
+                160936
               ],
-              "bytes": 173616
+              "bytes": 160936
             },
             {
               "src": "comic/kx-ch13/page-15.b64",
               "n": 1,
               "sizes": [
-                171596
+                172824
               ],
-              "bytes": 171596
+              "bytes": 172824
             },
             {
               "src": "comic/kx-ch13/page-16.b64",
               "n": 1,
               "sizes": [
-                152128
+                132324
               ],
-              "bytes": 152128
+              "bytes": 132324
             },
             {
               "src": "comic/kx-ch13/page-17.b64",
               "n": 1,
               "sizes": [
-                183240
+                170016
               ],
-              "bytes": 183240
+              "bytes": 170016
             }
           ]
         },
@@ -3578,44 +3578,92 @@
               "src": "comic/kx-ch14/page-01.b64",
               "n": 1,
               "sizes": [
-                135388
+                139352
               ],
-              "bytes": 135388
+              "bytes": 139352
             },
             {
               "src": "comic/kx-ch14/page-02.b64",
               "n": 1,
               "sizes": [
-                138740
+                141384
               ],
-              "bytes": 138740
+              "bytes": 141384
             },
             {
               "src": "comic/kx-ch14/page-03.b64",
               "n": 1,
               "sizes": [
-                138024
+                143088
               ],
-              "bytes": 138024
+              "bytes": 143088
             },
             {
               "src": "comic/kx-ch14/page-04.b64",
               "n": 1,
               "sizes": [
-                136584
+                137256
               ],
-              "bytes": 136584
+              "bytes": 137256
             },
             {
               "src": "comic/kx-ch14/page-05.b64",
               "n": 1,
               "sizes": [
-                157528
+                128352
               ],
-              "bytes": 157528
+              "bytes": 128352
             },
             {
               "src": "comic/kx-ch14/page-06.b64",
+              "n": 1,
+              "sizes": [
+                172364
+              ],
+              "bytes": 172364
+            },
+            {
+              "src": "comic/kx-ch14/page-07.b64",
+              "n": 1,
+              "sizes": [
+                180240
+              ],
+              "bytes": 180240
+            },
+            {
+              "src": "comic/kx-ch14/page-08.b64",
+              "n": 1,
+              "sizes": [
+                98052
+              ],
+              "bytes": 98052
+            },
+            {
+              "src": "comic/kx-ch14/page-09.b64",
+              "n": 1,
+              "sizes": [
+                157520
+              ],
+              "bytes": 157520
+            },
+            {
+              "src": "comic/kx-ch14/page-10.b64",
+              "n": 1,
+              "sizes": [
+                178808
+              ],
+              "bytes": 178808
+            },
+            {
+              "src": "comic/kx-ch14/page-11.b64",
+              "n": 1,
+              "sizes": [
+                189936
+              ],
+              "bytes": 189936
+            },
+            {
+              "src": "comic/kx-ch14/page-12.b64",
               "n": 1,
               "sizes": [
                 211184
@@ -3623,92 +3671,44 @@
               "bytes": 211184
             },
             {
-              "src": "comic/kx-ch14/page-07.b64",
-              "n": 1,
-              "sizes": [
-                194568
-              ],
-              "bytes": 194568
-            },
-            {
-              "src": "comic/kx-ch14/page-08.b64",
-              "n": 1,
-              "sizes": [
-                204964
-              ],
-              "bytes": 204964
-            },
-            {
-              "src": "comic/kx-ch14/page-09.b64",
-              "n": 1,
-              "sizes": [
-                183724
-              ],
-              "bytes": 183724
-            },
-            {
-              "src": "comic/kx-ch14/page-10.b64",
-              "n": 1,
-              "sizes": [
-                184312
-              ],
-              "bytes": 184312
-            },
-            {
-              "src": "comic/kx-ch14/page-11.b64",
-              "n": 1,
-              "sizes": [
-                212144
-              ],
-              "bytes": 212144
-            },
-            {
-              "src": "comic/kx-ch14/page-12.b64",
-              "n": 1,
-              "sizes": [
-                223248
-              ],
-              "bytes": 223248
-            },
-            {
               "src": "comic/kx-ch14/page-13.b64",
               "n": 1,
               "sizes": [
-                203176
+                204136
               ],
-              "bytes": 203176
+              "bytes": 204136
             },
             {
               "src": "comic/kx-ch14/page-14.b64",
               "n": 1,
               "sizes": [
-                201640
+                146304
               ],
-              "bytes": 201640
+              "bytes": 146304
             },
             {
               "src": "comic/kx-ch14/page-15.b64",
               "n": 1,
               "sizes": [
-                165256
+                201072
               ],
-              "bytes": 165256
+              "bytes": 201072
             },
             {
               "src": "comic/kx-ch14/page-16.b64",
               "n": 1,
               "sizes": [
-                135884
+                174704
               ],
-              "bytes": 135884
+              "bytes": 174704
             },
             {
               "src": "comic/kx-ch14/page-17.b64",
               "n": 1,
               "sizes": [
-                179056
+                160212
               ],
-              "bytes": 179056
+              "bytes": 160212
             }
           ]
         }
