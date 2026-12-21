@@ -1,4 +1,4 @@
-const CACHE = "douququ-8cc4f96844ee";
+const CACHE = "douququ-884c7f986004";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -15,11 +15,7 @@ self.addEventListener("fetch", e => {
     return;
   }
   if (url.pathname.includes("/comic/") && url.pathname.endsWith(".txt")) {
-    e.respondWith(fetch(e.request).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(e.request, copy));
-      return res;
-    }).catch(() => caches.match(e.request)));
+    e.respondWith(fetch(e.request));
     return;
   }
   if (isPage) {

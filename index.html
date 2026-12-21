@@ -1261,6 +1261,8 @@ async function runComicQueue() {
   unloadFarComicPages();
 }
 function preloadComicAround(index) {
+  comicQueue = comicQueue.filter(i => Math.abs(i - comicIndex) <= 5);
+  unloadFarComicPages();
   [index, index + 1, index - 1].forEach(i => {
     if (i >= 0 && i < comicFlat().length && !comicQueue.includes(i)) comicQueue.push(i);
   });
@@ -1276,7 +1278,7 @@ function observeComicImg(pg) {
   comicObserver.observe(img);
 }
 function comicPageHtml(chap, pg, i) {
-  return '<div class="comic-page"><figure><img data-comic="' + pg.src + '" alt="' + esc(chap.t) + '第' + (i + 1) + '页" draggable="false"></figure></div>';
+  return '<div class="comic-page"><figure><img loading="lazy" decoding="async" data-comic="' + pg.src + '" alt="' + esc(chap.t) + '第' + (i + 1) + '页" draggable="false"></figure></div>';
 }
 function comicReindex() {
   document.querySelectorAll("#comicBody .comic-page").forEach((el, i) => { el.dataset.index = String(i); });
@@ -1459,7 +1461,7 @@ function loadComicPages() {
           if (pageEl) preloadComicAround(Number(pageEl.dataset.index));
         }
       });
-    }, {root: $("comicView"), rootMargin: "700px 0px"});
+    }, {root: $("comicView"), rootMargin: "200px 0px"});
   }
   preloadComicAround(comicIndex);
   flat.forEach(item => observeComicImg(item.pg));
@@ -1887,7 +1889,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowLeft" || e.key === "PageUp") setComicIndex(comicIndex - 1, comicMode === "strip");
   if (e.key === "Escape") closeComicDrawer();
 });
-setInterval(checkComicUpdate, 60000);
+
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) checkComicUpdate();
 });
