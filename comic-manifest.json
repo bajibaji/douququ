@@ -1,6 +1,6 @@
 {
-  "version": "cd49eb0f7dd97363-324",
-  "totalPages": 324,
+  "version": "c83eb5d5d9127be3-378",
+  "totalPages": 378,
   "chapters": [
     {
       "t": "第一章",
@@ -3709,6 +3709,456 @@
                 178412
               ],
               "bytes": 178412
+            }
+          ]
+        },
+        {
+          "t": "第十五话",
+          "s": "凶喜",
+          "pages": [
+            {
+              "src": "comic/kx-ch15/page-01.b64",
+              "n": 1,
+              "sizes": [
+                183284
+              ],
+              "bytes": 183284
+            },
+            {
+              "src": "comic/kx-ch15/page-02.b64",
+              "n": 1,
+              "sizes": [
+                172208
+              ],
+              "bytes": 172208
+            },
+            {
+              "src": "comic/kx-ch15/page-03.b64",
+              "n": 1,
+              "sizes": [
+                170564
+              ],
+              "bytes": 170564
+            },
+            {
+              "src": "comic/kx-ch15/page-04.b64",
+              "n": 1,
+              "sizes": [
+                180632
+              ],
+              "bytes": 180632
+            },
+            {
+              "src": "comic/kx-ch15/page-05.b64",
+              "n": 1,
+              "sizes": [
+                160920
+              ],
+              "bytes": 160920
+            },
+            {
+              "src": "comic/kx-ch15/page-06.b64",
+              "n": 1,
+              "sizes": [
+                172992
+              ],
+              "bytes": 172992
+            },
+            {
+              "src": "comic/kx-ch15/page-07.b64",
+              "n": 1,
+              "sizes": [
+                200196
+              ],
+              "bytes": 200196
+            },
+            {
+              "src": "comic/kx-ch15/page-08.b64",
+              "n": 1,
+              "sizes": [
+                166852
+              ],
+              "bytes": 166852
+            },
+            {
+              "src": "comic/kx-ch15/page-09.b64",
+              "n": 1,
+              "sizes": [
+                170948
+              ],
+              "bytes": 170948
+            },
+            {
+              "src": "comic/kx-ch15/page-10.b64",
+              "n": 1,
+              "sizes": [
+                176712
+              ],
+              "bytes": 176712
+            },
+            {
+              "src": "comic/kx-ch15/page-11.b64",
+              "n": 1,
+              "sizes": [
+                178088
+              ],
+              "bytes": 178088
+            },
+            {
+              "src": "comic/kx-ch15/page-12.b64",
+              "n": 1,
+              "sizes": [
+                206332
+              ],
+              "bytes": 206332
+            },
+            {
+              "src": "comic/kx-ch15/page-13.b64",
+              "n": 1,
+              "sizes": [
+                169984
+              ],
+              "bytes": 169984
+            },
+            {
+              "src": "comic/kx-ch15/page-14.b64",
+              "n": 1,
+              "sizes": [
+                185192
+              ],
+              "bytes": 185192
+            },
+            {
+              "src": "comic/kx-ch15/page-15.b64",
+              "n": 1,
+              "sizes": [
+                171364
+              ],
+              "bytes": 171364
+            },
+            {
+              "src": "comic/kx-ch15/page-16.b64",
+              "n": 1,
+              "sizes": [
+                151324
+              ],
+              "bytes": 151324
+            },
+            {
+              "src": "comic/kx-ch15/page-17.b64",
+              "n": 1,
+              "sizes": [
+                202736
+              ],
+              "bytes": 202736
+            },
+            {
+              "src": "comic/kx-ch15/page-18.b64",
+              "n": 1,
+              "sizes": [
+                141832
+              ],
+              "bytes": 141832
+            }
+          ]
+        },
+        {
+          "t": "第十六话",
+          "s": "凶喜",
+          "pages": [
+            {
+              "src": "comic/kx-ch16/page-01.b64",
+              "n": 1,
+              "sizes": [
+                167992
+              ],
+              "bytes": 167992
+            },
+            {
+              "src": "comic/kx-ch16/page-02.b64",
+              "n": 1,
+              "sizes": [
+                135264
+              ],
+              "bytes": 135264
+            },
+            {
+              "src": "comic/kx-ch16/page-03.b64",
+              "n": 1,
+              "sizes": [
+                127164
+              ],
+              "bytes": 127164
+            },
+            {
+              "src": "comic/kx-ch16/page-04.b64",
+              "n": 1,
+              "sizes": [
+                105632
+              ],
+              "bytes": 105632
+            },
+            {
+              "src": "comic/kx-ch16/page-05.b64",
+              "n": 1,
+              "sizes": [
+                140680
+              ],
+              "bytes": 140680
+            },
+            {
+              "src": "comic/kx-ch16/page-06.b64",
+              "n": 1,
+              "sizes": [
+                117432
+              ],
+              "bytes": 117432
+            },
+            {
+              "src": "comic/kx-ch16/page-07.b64",
+              "n": 1,
+              "sizes": [
+                130200
+              ],
+              "bytes": 130200
+            },
+            {
+              "src": "comic/kx-ch16/page-08.b64",
+              "n": 1,
+              "sizes": [
+                144464
+              ],
+              "bytes": 144464
+            },
+            {
+              "src": "comic/kx-ch16/page-09.b64",
+              "n": 1,
+              "sizes": [
+                145328
+              ],
+              "bytes": 145328
+            },
+            {
+              "src": "comic/kx-ch16/page-10.b64",
+              "n": 1,
+              "sizes": [
+                152488
+              ],
+              "bytes": 152488
+            },
+            {
+              "src": "comic/kx-ch16/page-11.b64",
+              "n": 1,
+              "sizes": [
+                130168
+              ],
+              "bytes": 130168
+            },
+            {
+              "src": "comic/kx-ch16/page-12.b64",
+              "n": 1,
+              "sizes": [
+                122600
+              ],
+              "bytes": 122600
+            },
+            {
+              "src": "comic/kx-ch16/page-13.b64",
+              "n": 1,
+              "sizes": [
+                128136
+              ],
+              "bytes": 128136
+            },
+            {
+              "src": "comic/kx-ch16/page-14.b64",
+              "n": 1,
+              "sizes": [
+                125344
+              ],
+              "bytes": 125344
+            },
+            {
+              "src": "comic/kx-ch16/page-15.b64",
+              "n": 1,
+              "sizes": [
+                129200
+              ],
+              "bytes": 129200
+            },
+            {
+              "src": "comic/kx-ch16/page-16.b64",
+              "n": 1,
+              "sizes": [
+                119280
+              ],
+              "bytes": 119280
+            },
+            {
+              "src": "comic/kx-ch16/page-17.b64",
+              "n": 1,
+              "sizes": [
+                132764
+              ],
+              "bytes": 132764
+            },
+            {
+              "src": "comic/kx-ch16/page-18.b64",
+              "n": 1,
+              "sizes": [
+                128640
+              ],
+              "bytes": 128640
+            }
+          ]
+        },
+        {
+          "t": "第十七话",
+          "s": "凶喜",
+          "pages": [
+            {
+              "src": "comic/kx-ch17/page-01.b64",
+              "n": 1,
+              "sizes": [
+                149564
+              ],
+              "bytes": 149564
+            },
+            {
+              "src": "comic/kx-ch17/page-02.b64",
+              "n": 1,
+              "sizes": [
+                164120
+              ],
+              "bytes": 164120
+            },
+            {
+              "src": "comic/kx-ch17/page-03.b64",
+              "n": 1,
+              "sizes": [
+                184008
+              ],
+              "bytes": 184008
+            },
+            {
+              "src": "comic/kx-ch17/page-04.b64",
+              "n": 1,
+              "sizes": [
+                172028
+              ],
+              "bytes": 172028
+            },
+            {
+              "src": "comic/kx-ch17/page-05.b64",
+              "n": 1,
+              "sizes": [
+                170064
+              ],
+              "bytes": 170064
+            },
+            {
+              "src": "comic/kx-ch17/page-06.b64",
+              "n": 1,
+              "sizes": [
+                149744
+              ],
+              "bytes": 149744
+            },
+            {
+              "src": "comic/kx-ch17/page-07.b64",
+              "n": 1,
+              "sizes": [
+                160576
+              ],
+              "bytes": 160576
+            },
+            {
+              "src": "comic/kx-ch17/page-08.b64",
+              "n": 1,
+              "sizes": [
+                126620
+              ],
+              "bytes": 126620
+            },
+            {
+              "src": "comic/kx-ch17/page-09.b64",
+              "n": 1,
+              "sizes": [
+                145928
+              ],
+              "bytes": 145928
+            },
+            {
+              "src": "comic/kx-ch17/page-10.b64",
+              "n": 1,
+              "sizes": [
+                158472
+              ],
+              "bytes": 158472
+            },
+            {
+              "src": "comic/kx-ch17/page-11.b64",
+              "n": 1,
+              "sizes": [
+                152048
+              ],
+              "bytes": 152048
+            },
+            {
+              "src": "comic/kx-ch17/page-12.b64",
+              "n": 1,
+              "sizes": [
+                162324
+              ],
+              "bytes": 162324
+            },
+            {
+              "src": "comic/kx-ch17/page-13.b64",
+              "n": 1,
+              "sizes": [
+                149132
+              ],
+              "bytes": 149132
+            },
+            {
+              "src": "comic/kx-ch17/page-14.b64",
+              "n": 1,
+              "sizes": [
+                172008
+              ],
+              "bytes": 172008
+            },
+            {
+              "src": "comic/kx-ch17/page-15.b64",
+              "n": 1,
+              "sizes": [
+                169784
+              ],
+              "bytes": 169784
+            },
+            {
+              "src": "comic/kx-ch17/page-16.b64",
+              "n": 1,
+              "sizes": [
+                162176
+              ],
+              "bytes": 162176
+            },
+            {
+              "src": "comic/kx-ch17/page-17.b64",
+              "n": 1,
+              "sizes": [
+                175528
+              ],
+              "bytes": 175528
+            },
+            {
+              "src": "comic/kx-ch17/page-18.b64",
+              "n": 1,
+              "sizes": [
+                213288
+              ],
+              "bytes": 213288
             }
           ]
         }
