@@ -86,10 +86,15 @@ export async function shareText(title, text, url) {
   copyText(text + " " + url, "链接已复制");
 }
 
-/* base64 文本（可含换行）→ Blob URL，漫画页与短剧分片共用 */
-export function base64ToBlobUrl(b64, type) {
-  const bin = atob(String(b64).replace(/\s/g, ""));
-  const bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return URL.createObjectURL(new Blob([bytes], {type: type}));
+/* base64 文本（可含换行）→ Blob URL，漫画页与短剧分片共用。
+   支持传入分片数组：逐段解码后再拼 Blob，避免先把几 MB 文本拼成一个大字符串 */
+export function base64ToBlobUrl(input, type) {
+  const parts = Array.isArray(input) ? input : [input];
+  const buffers = parts.map(part => {
+    const bin = atob(String(part).replace(/\s/g, ""));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  });
+  return URL.createObjectURL(new Blob(buffers, {type: type}));
 }

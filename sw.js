@@ -1,5 +1,5 @@
 /* Service Worker：离线缓存壳资源；内容分片不进缓存 */
-const CACHE = "douququ-9c41e7b2a6d8";
+const CACHE = "douququ-5e8a3c1d7b92";
 const SHELL = [
   "./",
   "./index.html",

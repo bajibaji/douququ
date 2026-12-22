@@ -1,7 +1,7 @@
 /* 漫画阅读器：条漫/翻页双模式、缩放拖拽、进度条、目录与增量更新 */
 import { $, toast, esc, base64ToBlobUrl } from "./util.js";
 
-const COMIC_NEAR = 5;        // 当前页前后保留已载入的页数
+const COMIC_NEAR = 3;        // 当前页前后保留已载入的页数（手机内存有限，别开太大）
 const COMIC_IMAGE_TYPE = "image/webp";
 const COMIC_DEFAULT_BOOK = "kongxiang";
 
@@ -127,19 +127,19 @@ async function loadOneComic(pg) {
   }
 }
 
-/* 释放离当前页太远的图片和 Blob URL，防止手机内存爆掉 */
-function unloadFarComicPages() {
-  document.querySelectorAll("#comicBody .comic-page").forEach(el => {
-    const idx = Number(el.dataset.index);
-    if (Math.abs(idx - comicIndex) <= COMIC_NEAR) return;
-    const img = el.querySelector("img");
-    if (img && img.src) {
-      const src = img.dataset.comic;
-      img.removeAttribute("src");
-      if (comicCache[src]) {
-        URL.revokeObjectURL(comicCache[src]);
-        delete comicCache[src];
-      }
+/* 释放离当前页太远的图片和 Blob URL，防止手机内存爆掉；radius 不传时用默认保留范围 */
+function unloadFarComicPages(radius) {
+  const keep = radius === undefined ? COMIC_NEAR : radius;
+  document.querySelectorAll("#comicBody .comic-page img").forEach(img => {
+    const pageEl = img.closest(".comic-page");
+    if (!pageEl) return;
+    if (Math.abs(Number(pageEl.dataset.index) - comicIndex) <= keep) return;
+    if (!img.src) return;
+    const src = img.dataset.comic;
+    img.removeAttribute("src");
+    if (comicCache[src]) {
+      URL.revokeObjectURL(comicCache[src]);
+      delete comicCache[src];
     }
   });
   comicStatusText();
@@ -172,10 +172,8 @@ function preloadComicAround(index) {
 function observeComicImg(pg) {
   const img = document.querySelector('img[data-comic="' + pg.src + '"]');
   if (!img || img.src) return;
-  if (!comicObserver) {
-    loadOneComic(pg);
-    return;
-  }
+  // 没有 IntersectionObserver 时不批量加载，靠页码变化触发附近预加载，避免一次装满内存
+  if (!comicObserver) return;
   comicObserver.observe(img);
 }
 
@@ -208,7 +206,12 @@ function loadComicPages() {
     }, {root: $("comicView"), rootMargin: "200px 0px"});
   }
   preloadComicAround(comicIndex);
-  flat.forEach(item => observeComicImg(item.pg));
+  if (comicObserver) {
+    // 一次查完所有图片再逐个观察，避免对每一页重复做全文档选择器查询
+    document.querySelectorAll("#comicBody .comic-page img").forEach(img => {
+      if (!img.src) comicObserver.observe(img);
+    });
+  }
 }
 
 /* ---------- 界面渲染 ---------- */
@@ -508,8 +511,14 @@ function applyComicUpdate(manifest) {
   }
 }
 
-export async function checkComicUpdate() {
+export let comicLastCheck = 0;
+const COMIC_CHECK_GAP = 15000; // 切回前台时最多 15 秒查一次更新，减少清单流量
+
+async function checkComicUpdate() {
   if (comicChecking) return;
+  const now = Date.now();
+  if (now - comicLastCheck < COMIC_CHECK_GAP) return;
+  comicLastCheck = now;
   comicChecking = true;
   try {
     const res = await fetch("comic-manifest.json?t=" + Date.now(), {cache: "no-store"});
@@ -547,6 +556,8 @@ export function openComic() {
 function closeComic() {
   closeComicDrawer();
   $("comicView").classList.remove("show");
+  // 收起漫画时只留当前页附近 1 页的图，其余立即释放；再打开时会自动补载
+  unloadFarComicPages(1);
   toast("点屏幕中间，弹出菜单");
 }
 

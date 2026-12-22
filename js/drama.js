@@ -62,7 +62,23 @@ function hideLoad() {
   $("tvLoad").classList.remove("show");
 }
 
+/* 已下载的剧集 Blob URL 缓存：最多留 2 集，超出按最久未用释放，避免手机内存越用越大 */
+const DRAMA_CACHE_MAX = 2;
 const dramaCache = {};
+const dramaCacheOrder = [];
+
+function rememberDrama(src, url) {
+  dramaCache[src] = url;
+  const at = dramaCacheOrder.indexOf(src);
+  if (at >= 0) dramaCacheOrder.splice(at, 1);
+  dramaCacheOrder.push(src);
+  while (dramaCacheOrder.length > DRAMA_CACHE_MAX) {
+    const old = dramaCacheOrder.shift();
+    URL.revokeObjectURL(dramaCache[old]);
+    delete dramaCache[old];
+  }
+}
+
 let dramaAbort = null;
 
 async function fetchPart(url, onBytes, signal) {
@@ -91,6 +107,7 @@ async function dramaUrl(d, onProgress, signal) {
   const src = d.src;
   const total = Number(d.bytes) || (Array.isArray(d.sizes) ? d.sizes.reduce((a, b) => a + Number(b || 0), 0) : 0);
   if (dramaCache[src]) {
+    rememberDrama(src, dramaCache[src]);
     if (onProgress) onProgress(total, total);
     return dramaCache[src];
   }
@@ -102,8 +119,9 @@ async function dramaUrl(d, onProgress, signal) {
     if (!res.body || !res.body.getReader) {
       const blob = await res.blob();
       if (onProgress) onProgress(total, total);
-      dramaCache[src] = URL.createObjectURL(blob);
-      return dramaCache[src];
+      const url = URL.createObjectURL(blob);
+      rememberDrama(src, url);
+      return url;
     }
     const reader = res.body.getReader();
     const chunks = [];
@@ -115,8 +133,9 @@ async function dramaUrl(d, onProgress, signal) {
       if (onProgress) onProgress(Math.min(loaded, total), total);
     }
     if (onProgress) onProgress(total, total);
-    dramaCache[src] = URL.createObjectURL(new Blob(chunks, {type: "video/mp4"}));
-    return dramaCache[src];
+    const directUrl = URL.createObjectURL(new Blob(chunks, {type: "video/mp4"}));
+    rememberDrama(src, directUrl);
+    return directUrl;
   }
   const parts = new Array(d.n);
   let loaded = 0;
@@ -132,8 +151,8 @@ async function dramaUrl(d, onProgress, signal) {
     }
   }
   await Promise.all(Array.from({length: Math.min(4, d.n)}, worker));
-  const url = base64ToBlobUrl(parts.join(""), "video/mp4");
-  dramaCache[src] = url;
+  const url = base64ToBlobUrl(parts, "video/mp4");
+  rememberDrama(src, url);
   if (onProgress) onProgress(total, total);
   return url;
 }
@@ -147,6 +166,8 @@ function tuneChannel(i, play) {
   buildChannels();
   const v = $("tvVideo");
   v.pause();
+  v.removeAttribute("src");
+  v.load();
   if (dramaAbort) dramaAbort.abort();
   dramaAbort = ("AbortController" in window) ? new AbortController() : null;
   const signal = dramaAbort ? dramaAbort.signal : undefined;
