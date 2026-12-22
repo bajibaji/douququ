@@ -1,13 +1,12 @@
-/* 启动流程：更新提示、恢复阅读进度、打开入口、注册 Service Worker */
+/* 启动入口：初始化各模块，处理更新提示、恢复阅读进度、注册 Service Worker */
+import { $, store, toast, esc } from "./util.js";
+import { initReader, goChapter, renderCover, speakButtons, progress } from "./reader.js";
+import { initDrama } from "./drama.js";
+import { initComic, openComic } from "./comic.js";
 
-/* 阅读时长统计：页面可见且正在看正文时每 5 秒记一次 */
-setInterval(() => {
-  if (document.hidden || current < 0) return;
-  stats.total = (stats.total || 0) + 5;
-  const k = todayKey();
-  stats.days[k] = (stats.days[k] || 0) + 5;
-  store.set("douququ-stats", stats);
-}, 5000);
+initReader();
+initDrama();
+initComic();
 
 /* 新章节提示条 */
 const seen = store.get("douququ-seen", null);

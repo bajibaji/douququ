@@ -1,8 +1,8 @@
 /* 通用工具：DOM 简写、本地存储、提示条、转义、格式化、分享、base64 解码 */
 
-const $ = id => document.getElementById(id);
+export const $ = id => document.getElementById(id);
 
-const store = {
+export const store = {
   get(k, d) {
     try {
       const v = localStorage.getItem(k);
@@ -19,7 +19,7 @@ const store = {
 };
 
 /* 底部轻提示 */
-function toast(msg) {
+export function toast(msg) {
   const t = $("toast");
   t.textContent = msg;
   t.classList.add("show");
@@ -28,7 +28,7 @@ function toast(msg) {
 }
 
 /* HTML 转义（文本与属性通用） */
-function esc(s) {
+export function esc(s) {
   return String(s)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -36,22 +36,22 @@ function esc(s) {
     .replace(/"/g, "&quot;");
 }
 
-function fmtTime(sec) {
+export function fmtTime(sec) {
   if (sec < 60) return sec + "秒";
   if (sec < 3600) return Math.round(sec / 60) + "分钟";
   return (sec / 3600).toFixed(1) + "小时";
 }
 
-function fmtMB(bytes) {
+export function fmtMB(bytes) {
   return (bytes / 1048576).toFixed(1);
 }
 
-function todayKey() {
+export function todayKey() {
   const d = new Date();
   return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
 }
 
-async function copyText(text, okMsg) {
+export async function copyText(text, okMsg) {
   try {
     await navigator.clipboard.writeText(text);
     toast(okMsg);
@@ -70,11 +70,11 @@ async function copyText(text, okMsg) {
   }
 }
 
-function chapterUrl(i) {
+export function chapterUrl(i) {
   return location.origin + location.pathname + "#ch=" + (i + 1);
 }
 
-async function shareText(title, text, url) {
+export async function shareText(title, text, url) {
   if (navigator.share) {
     try {
       await navigator.share({title: title, text: text, url: url});
@@ -87,7 +87,7 @@ async function shareText(title, text, url) {
 }
 
 /* base64 文本（可含换行）→ Blob URL，漫画页与短剧分片共用 */
-function base64ToBlobUrl(b64, type) {
+export function base64ToBlobUrl(b64, type) {
   const bin = atob(String(b64).replace(/\s/g, ""));
   const bytes = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);

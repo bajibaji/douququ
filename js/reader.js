@@ -1,8 +1,9 @@
 /* 小说阅读器：设置、目录、书签、搜索、听书、手势与章节进度 */
+import { $, store, toast, esc, fmtTime, todayKey, copyText, shareText, chapterUrl } from "./util.js";
 
 const DEFAULT_SETTINGS = {fs: 19, lh: 19, gap: 11, mg: 22, br: 100, warm: 0, theme: "black", font: "serif", indent: true, rate: 10};
 let settings = Object.assign({}, DEFAULT_SETTINGS, store.get("douququ-settings", {}));
-let progress = store.get("douququ-progress", null);
+export let progress = store.get("douququ-progress", null);
 let marks = store.get("douququ-marks", []);
 let stats = store.get("douququ-stats", {total: 0, days: {}});
 let current = 0;
@@ -70,7 +71,7 @@ function setBars(on) {
   $("bottombar").classList.toggle("show", on);
 }
 
-function closePanels() {
+export function closePanels() {
   $("drawer").classList.remove("show");
   $("sheet").classList.remove("show");
   $("actionSheet").classList.remove("show");
@@ -119,7 +120,7 @@ function statsHTML() {
     "<div><b>" + totalPercent() + "%</b><span>全书进度</span></div>";
 }
 
-function renderCover() {
+export function renderCover() {
   current = -1;
   $("content").innerHTML = '<div class="cover"><h1>救世主 2.0</h1><div class="sub">电 子 斗 蛐 蛐</div><div class="latest">更新至 ' + LATEST + '<br>共 ' + CHAPTERS.length + ' 章</div>' +
     '<div class="latest">点屏幕中间，弹出菜单</div>' +
@@ -144,7 +145,7 @@ function markSeen() {
   $("updateBar").classList.remove("show");
 }
 
-function goChapter(i, ratio, announce, paraIdx) {
+export function goChapter(i, ratio, announce, paraIdx) {
   const dir = current >= 0 && i < current ? "slide-prev" : "slide-next";
   i = Math.max(0, Math.min(CHAPTERS.length - 1, i));
   stopSpeak(false);
@@ -317,13 +318,13 @@ function shareChapter() {
 
 let speakState = {on: false, paused: false, ch: -1, idx: 0};
 
-function speakButtons() {
+export function speakButtons() {
   const label = !speakState.on ? "听书朗读本章" : (speakState.paused ? "继续朗读" : "暂停朗读");
   $("btnListen").textContent = label;
   $("btnListenTop").textContent = !speakState.on ? "听书" : (speakState.paused ? "继续" : "暂停");
 }
 
-function stopSpeak(announce) {
+export function stopSpeak(announce) {
   if (window.speechSynthesis) speechSynthesis.cancel();
   speakState = {on: false, paused: false, ch: -1, idx: 0};
   document.querySelectorAll(".speaking").forEach(el => el.classList.remove("speaking"));
@@ -400,7 +401,6 @@ function toggleSpeak() {
   }
   speakButtons();
 }
-if ("speechSynthesis" in window) speechSynthesis.getVoices();
 
 /* ---------- 段落操作菜单 ---------- */
 
@@ -421,159 +421,172 @@ function paraOf(e) {
 /* 点击/触摸这些区域时不触发阅读器手势 */
 const GESTURE_IGNORE = "button, a, input, #bottombar, #topbar, #drawer, #sheet, #actionSheet, #scrim, #dramaView, #comicView, #comicNotice";
 
-/* ---------- 事件绑定 ---------- */
+/* ---------- 初始化入口 ---------- */
+export function initReader() {
+  if ("speechSynthesis" in window) speechSynthesis.getVoices();
+  /* ---------- 事件绑定 ---------- */
 
-$("btnToc").onclick = () => openDrawer("paneToc");
-$("btnSearch").onclick = () => openDrawer("paneSearch");
-$("btnMarks").onclick = () => openDrawer("paneMarks");
-$("btnSet").onclick = () => { $("sheetStats").innerHTML = statsHTML(); openPanel("sheet"); };
-$("btnPrev").onclick = () => { if (current > 0) goChapter(current - 1, 0, false); };
-$("btnNext").onclick = () => { if (current < 0) goChapter(0, 0, false); else if (current < CHAPTERS.length - 1) goChapter(current + 1, 0, false); };
-$("endPrev").onclick = () => { if (current > 0) goChapter(current - 1, 0, false); };
-$("endNext").onclick = () => { if (current < CHAPTERS.length - 1) goChapter(current + 1, 0, false); };
-$("btnShare").onclick = shareChapter;
-$("btnShare2").onclick = shareChapter;
-$("btnListen").onclick = toggleSpeak;
-$("btnListenTop").onclick = toggleSpeak;
-$("btnLatest").onclick = () => goChapter(CHAPTERS.length - 1, 0, false);
-$("scrim").onclick = () => { if (Date.now() - panelOpenedAt > 400) closePanels(); };
-document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => openDrawer(b.dataset.pane));
-$("searchInput").addEventListener("input", e => {
-  clearTimeout(searchTimer);
-  searchTimer = setTimeout(() => runSearch(e.target.value), 220);
-});
+  $("btnToc").onclick = () => openDrawer("paneToc");
+  $("btnSearch").onclick = () => openDrawer("paneSearch");
+  $("btnMarks").onclick = () => openDrawer("paneMarks");
+  $("btnSet").onclick = () => { $("sheetStats").innerHTML = statsHTML(); openPanel("sheet"); };
+  $("btnPrev").onclick = () => { if (current > 0) goChapter(current - 1, 0, false); };
+  $("btnNext").onclick = () => { if (current < 0) goChapter(0, 0, false); else if (current < CHAPTERS.length - 1) goChapter(current + 1, 0, false); };
+  $("endPrev").onclick = () => { if (current > 0) goChapter(current - 1, 0, false); };
+  $("endNext").onclick = () => { if (current < CHAPTERS.length - 1) goChapter(current + 1, 0, false); };
+  $("btnShare").onclick = shareChapter;
+  $("btnShare2").onclick = shareChapter;
+  $("btnListen").onclick = toggleSpeak;
+  $("btnListenTop").onclick = toggleSpeak;
+  $("btnLatest").onclick = () => goChapter(CHAPTERS.length - 1, 0, false);
+  $("scrim").onclick = () => { if (Date.now() - panelOpenedAt > 400) closePanels(); };
+  document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => openDrawer(b.dataset.pane));
+  $("searchInput").addEventListener("input", e => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => runSearch(e.target.value), 220);
+  });
 
-const bindRange = (id, key) => {
-  $(id).oninput = e => {
-    settings[key] = Number(e.target.value);
-    applySettings();
+  const bindRange = (id, key) => {
+    $(id).oninput = e => {
+      settings[key] = Number(e.target.value);
+      applySettings();
+    };
   };
-};
-bindRange("fsRange", "fs");
-bindRange("lhRange", "lh");
-bindRange("gapRange", "gap");
-bindRange("mgRange", "mg");
-bindRange("brRange", "br");
-bindRange("warmRange", "warm");
-bindRange("rateRange", "rate");
+  bindRange("fsRange", "fs");
+  bindRange("lhRange", "lh");
+  bindRange("gapRange", "gap");
+  bindRange("mgRange", "mg");
+  bindRange("brRange", "br");
+  bindRange("warmRange", "warm");
+  bindRange("rateRange", "rate");
 
-document.querySelectorAll("[data-step]").forEach(b => b.onclick = () => {
-  const parts = b.dataset.step.split(":");
-  settings[parts[0]] = Math.max(13, Math.min(40, settings[parts[0]] + Number(parts[1])));
-  applySettings();
-});
-document.querySelectorAll(".swatch").forEach(b => b.onclick = () => { settings.theme = b.dataset.theme; applySettings(); });
-document.querySelectorAll("#fontSeg button").forEach(b => b.onclick = () => { settings.font = b.dataset.font; applySettings(); });
-$("indentSwitch").onclick = () => { settings.indent = !settings.indent; applySettings(); };
+  document.querySelectorAll("[data-step]").forEach(b => b.onclick = () => {
+    const parts = b.dataset.step.split(":");
+    settings[parts[0]] = Math.max(13, Math.min(40, settings[parts[0]] + Number(parts[1])));
+    applySettings();
+  });
+  document.querySelectorAll(".swatch").forEach(b => b.onclick = () => { settings.theme = b.dataset.theme; applySettings(); });
+  document.querySelectorAll("#fontSeg button").forEach(b => b.onclick = () => { settings.font = b.dataset.font; applySettings(); });
+  $("indentSwitch").onclick = () => { settings.indent = !settings.indent; applySettings(); };
 
-$("actMark").onclick = () => { if (actionPara) toggleMark(actionPara.ch, actionPara.idx, actionPara.text); closePanels(); };
-$("actCopy").onclick = () => { if (actionPara) copyText(actionPara.text, "段落已复制"); closePanels(); };
-$("actShare").onclick = () => {
-  if (actionPara) shareText("救世主", actionPara.text + " ——《救世主 2.0》" + CHAPTERS[actionPara.ch].t, chapterUrl(actionPara.ch));
-  closePanels();
-};
-$("actListen").onclick = () => { if (actionPara) speakFrom(actionPara.ch, actionPara.idx); closePanels(); };
-$("actCancel").onclick = closePanels;
+  $("actMark").onclick = () => { if (actionPara) toggleMark(actionPara.ch, actionPara.idx, actionPara.text); closePanels(); };
+  $("actCopy").onclick = () => { if (actionPara) copyText(actionPara.text, "段落已复制"); closePanels(); };
+  $("actShare").onclick = () => {
+    if (actionPara) shareText("救世主", actionPara.text + " ——《救世主 2.0》" + CHAPTERS[actionPara.ch].t, chapterUrl(actionPara.ch));
+    closePanels();
+  };
+  $("actListen").onclick = () => { if (actionPara) speakFrom(actionPara.ch, actionPara.idx); closePanels(); };
+  $("actCancel").onclick = closePanels;
 
-/* ---------- 阅读手势：点击翻页、长按/双击收藏、左右滑动翻页 ---------- */
+  /* ---------- 阅读手势：点击翻页、长按/双击收藏、左右滑动翻页 ---------- */
 
-let touchX = 0, touchY = 0, touchT = 0, moved = false, longTimer = 0, longFired = false, lastTapT = 0, lastTapEl = null;
+  let touchX = 0, touchY = 0, touchT = 0, moved = false, longTimer = 0, longFired = false, lastTapT = 0, lastTapEl = null;
 
-document.addEventListener("touchstart", e => {
-  const t = e.changedTouches[0];
-  touchX = t.clientX;
-  touchY = t.clientY;
-  touchT = Date.now();
-  moved = false;
-  longFired = false;
-  const el = paraOf(e);
-  clearTimeout(longTimer);
-  if (e.target.closest && e.target.closest(GESTURE_IGNORE)) clearTimeout(tapTimer);
-  if (el && current >= 0) {
-    longTimer = setTimeout(() => {
-      if (!moved) {
-        longFired = true;
-        if (navigator.vibrate) navigator.vibrate(12);
-        openAction(el);
-      }
-    }, 520);
-  }
-}, {passive: true});
-
-document.addEventListener("touchmove", e => {
-  const t = e.changedTouches[0];
-  if (Math.abs(t.clientX - touchX) > 12 || Math.abs(t.clientY - touchY) > 12) {
-    moved = true;
+  document.addEventListener("touchstart", e => {
+    const t = e.changedTouches[0];
+    touchX = t.clientX;
+    touchY = t.clientY;
+    touchT = Date.now();
+    moved = false;
+    longFired = false;
+    const el = paraOf(e);
     clearTimeout(longTimer);
-  }
-}, {passive: true});
+    if (e.target.closest && e.target.closest(GESTURE_IGNORE)) clearTimeout(tapTimer);
+    if (el && current >= 0) {
+      longTimer = setTimeout(() => {
+        if (!moved) {
+          longFired = true;
+          if (navigator.vibrate) navigator.vibrate(12);
+          openAction(el);
+        }
+      }, 520);
+    }
+  }, {passive: true});
 
-document.addEventListener("touchend", e => {
-  clearTimeout(longTimer);
-  lastTouchEndT = Date.now();
-  if (longFired) { e.preventDefault(); return; }
-  const t = e.changedTouches[0];
-  const dx = t.clientX - touchX;
-  const dy = t.clientY - touchY;
-  const panelOpen = $("drawer").classList.contains("show") || $("sheet").classList.contains("show") || $("actionSheet").classList.contains("show");
-  if (!panelOpen && current >= 0 && Math.abs(dx) > 72 && Math.abs(dy) < 56 && Date.now() - touchT < 600) {
+  document.addEventListener("touchmove", e => {
+    const t = e.changedTouches[0];
+    if (Math.abs(t.clientX - touchX) > 12 || Math.abs(t.clientY - touchY) > 12) {
+      moved = true;
+      clearTimeout(longTimer);
+    }
+  }, {passive: true});
+
+  document.addEventListener("touchend", e => {
+    clearTimeout(longTimer);
+    lastTouchEndT = Date.now();
+    if (longFired) { e.preventDefault(); return; }
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touchX;
+    const dy = t.clientY - touchY;
+    const panelOpen = $("drawer").classList.contains("show") || $("sheet").classList.contains("show") || $("actionSheet").classList.contains("show");
+    if (!panelOpen && current >= 0 && Math.abs(dx) > 72 && Math.abs(dy) < 56 && Date.now() - touchT < 600) {
+      e.preventDefault();
+      clearTimeout(tapTimer);
+      pageTurn(dx < 0 ? 1 : -1);
+      return;
+    }
+    if (moved || Date.now() - touchT > 350) return;
+    if (panelOpen) return;
+    if (e.target.closest(GESTURE_IGNORE)) return;
     e.preventDefault();
+    const el = paraOf(e);
+    const now = Date.now();
+    if (el && current >= 0 && lastTapEl === el && now - lastTapT < 280) {
+      lastTapT = 0;
+      lastTapEl = null;
+      toggleMark(current, paras().indexOf(el), el.textContent);
+      return;
+    }
+    lastTapT = now;
+    lastTapEl = el;
     clearTimeout(tapTimer);
-    pageTurn(dx < 0 ? 1 : -1);
-    return;
-  }
-  if (moved || Date.now() - touchT > 350) return;
-  if (panelOpen) return;
-  if (e.target.closest(GESTURE_IGNORE)) return;
-  e.preventDefault();
-  const el = paraOf(e);
-  const now = Date.now();
-  if (el && current >= 0 && lastTapEl === el && now - lastTapT < 280) {
-    lastTapT = 0;
-    lastTapEl = null;
-    toggleMark(current, paras().indexOf(el), el.textContent);
-    return;
-  }
-  lastTapT = now;
-  lastTapEl = el;
-  clearTimeout(tapTimer);
-  tapTimer = setTimeout(() => {
-    if (lastTapT !== now) return;
+    tapTimer = setTimeout(() => {
+      if (lastTapT !== now) return;
+      const w = window.innerWidth;
+      if (current < 0) { setBars(!barsOn); return; }
+      if (t.clientX < w * 0.3) pageTurn(-1);
+      else if (t.clientX > w * 0.7) pageTurn(1);
+      else setBars(!barsOn);
+    }, 260);
+  }, {passive: false});
+
+  document.addEventListener("click", e => {
+    if (Date.now() - lastTouchEndT < 800) return;
+    if (e.target.closest(GESTURE_IGNORE)) return;
     const w = window.innerWidth;
     if (current < 0) { setBars(!barsOn); return; }
-    if (t.clientX < w * 0.3) pageTurn(-1);
-    else if (t.clientX > w * 0.7) pageTurn(1);
+    if (e.clientX < w * 0.3) pageTurn(-1);
+    else if (e.clientX > w * 0.7) pageTurn(1);
     else setBars(!barsOn);
-  }, 260);
-}, {passive: false});
+  });
 
-document.addEventListener("click", e => {
-  if (Date.now() - lastTouchEndT < 800) return;
-  if (e.target.closest(GESTURE_IGNORE)) return;
-  const w = window.innerWidth;
-  if (current < 0) { setBars(!barsOn); return; }
-  if (e.clientX < w * 0.3) pageTurn(-1);
-  else if (e.clientX > w * 0.7) pageTurn(1);
-  else setBars(!barsOn);
-});
+  document.addEventListener("dblclick", e => {
+    if (Date.now() - lastTouchEndT < 800) return;
+    const el = paraOf(e);
+    if (el && current >= 0) toggleMark(current, paras().indexOf(el), el.textContent);
+  });
 
-document.addEventListener("dblclick", e => {
-  if (Date.now() - lastTouchEndT < 800) return;
-  const el = paraOf(e);
-  if (el && current >= 0) toggleMark(current, paras().indexOf(el), el.textContent);
-});
+  /* 滚动时更新顶部进度条，并延迟保存进度 */
+  addEventListener("scroll", () => {
+    updateProgress();
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveProgress, 400);
+  }, {passive: true});
+  addEventListener("beforeunload", () => { saveProgress(); stopSpeak(false); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) saveProgress(); });
 
-/* 滚动时更新顶部进度条，并延迟保存进度 */
-addEventListener("scroll", () => {
-  updateProgress();
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(saveProgress, 400);
-}, {passive: true});
-addEventListener("beforeunload", () => { saveProgress(); stopSpeak(false); });
-document.addEventListener("visibilitychange", () => { if (document.hidden) saveProgress(); });
+  /* ---------- 初始化 ---------- */
+  applySettings();
+  buildToc();
+  buildMarks();
+  runSearch("");
 
-/* ---------- 初始化 ---------- */
-applySettings();
-buildToc();
-buildMarks();
-runSearch("");
+  /* 阅读时长统计：页面可见且正在看正文时每 5 秒记一次 */
+  setInterval(() => {
+    if (document.hidden || current < 0) return;
+    stats.total = (stats.total || 0) + 5;
+    const k = todayKey();
+    stats.days[k] = (stats.days[k] || 0) + 5;
+    store.set("douququ-stats", stats);
+  }, 5000);
+}

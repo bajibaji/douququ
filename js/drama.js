@@ -1,4 +1,6 @@
 /* 短剧「电视机」：频道列表、分片下载解码、进度与雪花屏 */
+import { $, toast, esc, fmtMB, base64ToBlobUrl } from "./util.js";
+import { closePanels, stopSpeak } from "./reader.js";
 
 let dramaCh = -1;
 let snowTimer = 0;
@@ -203,55 +205,58 @@ function closeDrama() {
   stopSnow();
 }
 
-/* ---------- 事件绑定 ---------- */
+/* ---------- 初始化入口 ---------- */
+export function initDrama() {
+  /* ---------- 事件绑定 ---------- */
 
-$("tvVideo").addEventListener("playing", () => {
-  hideLoad();
-  $("tvScreen").classList.add("playing");
-  stopSnow();
-});
-$("tvVideo").addEventListener("error", () => {
-  hideLoad();
-  showWait("待 播");
-}, true);
-$("tvVideo").addEventListener("ended", () => {
-  if (dramaCh < DRAMA.length - 1) tuneChannel(dramaCh + 1, true);
-  else {
+  $("tvVideo").addEventListener("playing", () => {
     hideLoad();
-    showWait("播 放 完");
-  }
-});
-$("tvScreen").addEventListener("click", e => {
-  if ($("tvLoad").classList.contains("show")) return;
-  if (dramaCh < 0) tuneChannel(0, true);
-  else if (!$("tvVideo").paused) $("tvVideo").pause();
-  else if ($("tvVideo").src) $("tvVideo").play().catch(() => tuneChannel(dramaCh, true));
-  else tuneChannel(dramaCh, true);
-});
-
-$("btnDrama").onclick = openDrama;
-$("dramaClose").onclick = closeDrama;
-$("knobCh").onclick = () => tuneChannel(dramaCh + 1, true);
-$("knobVol").onclick = () => {
-  const v = $("tvVideo");
-  v.muted = !v.muted;
-  toast(v.muted ? "电视已静音" : "电视声音开");
-};
-$("knobPower").onclick = () => {
-  if (tvOn) {
-    tvOn = false;
-    if (dramaAbort) dramaAbort.abort();
-    hideLoad();
-    $("tvVideo").pause();
+    $("tvScreen").classList.add("playing");
     stopSnow();
-    $("tvScreen").classList.remove("playing");
-    $("tvWait").textContent = "";
-    $("tvOsd").textContent = "";
-    const ctx = $("snow").getContext("2d");
-    ctx.fillStyle = "#050807";
-    ctx.fillRect(0, 0, $("snow").width, $("snow").height);
-  } else {
-    tvOn = true;
-    tuneChannel(dramaCh < 0 ? 0 : dramaCh, true);
-  }
-};
+  });
+  $("tvVideo").addEventListener("error", () => {
+    hideLoad();
+    showWait("待 播");
+  }, true);
+  $("tvVideo").addEventListener("ended", () => {
+    if (dramaCh < DRAMA.length - 1) tuneChannel(dramaCh + 1, true);
+    else {
+      hideLoad();
+      showWait("播 放 完");
+    }
+  });
+  $("tvScreen").addEventListener("click", e => {
+    if ($("tvLoad").classList.contains("show")) return;
+    if (dramaCh < 0) tuneChannel(0, true);
+    else if (!$("tvVideo").paused) $("tvVideo").pause();
+    else if ($("tvVideo").src) $("tvVideo").play().catch(() => tuneChannel(dramaCh, true));
+    else tuneChannel(dramaCh, true);
+  });
+
+  $("btnDrama").onclick = openDrama;
+  $("dramaClose").onclick = closeDrama;
+  $("knobCh").onclick = () => tuneChannel(dramaCh + 1, true);
+  $("knobVol").onclick = () => {
+    const v = $("tvVideo");
+    v.muted = !v.muted;
+    toast(v.muted ? "电视已静音" : "电视声音开");
+  };
+  $("knobPower").onclick = () => {
+    if (tvOn) {
+      tvOn = false;
+      if (dramaAbort) dramaAbort.abort();
+      hideLoad();
+      $("tvVideo").pause();
+      stopSnow();
+      $("tvScreen").classList.remove("playing");
+      $("tvWait").textContent = "";
+      $("tvOsd").textContent = "";
+      const ctx = $("snow").getContext("2d");
+      ctx.fillStyle = "#050807";
+      ctx.fillRect(0, 0, $("snow").width, $("snow").height);
+    } else {
+      tvOn = true;
+      tuneChannel(dramaCh < 0 ? 0 : dramaCh, true);
+    }
+  };
+}

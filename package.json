@@ -1,0 +1,10 @@
+{
+  "name": "douququ",
+  "private": true,
+  "type": "module",
+  "description": "救世主 2.0 · 电子斗蛐蛐（纯静态 PWA，零构建）",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "serve": "python -m http.server 8000"
+  }
+}

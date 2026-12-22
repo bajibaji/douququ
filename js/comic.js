@@ -1,4 +1,5 @@
 /* 漫画阅读器：条漫/翻页双模式、缩放拖拽、进度条、目录与增量更新 */
+import { $, toast, esc, base64ToBlobUrl } from "./util.js";
 
 const COMIC_NEAR = 5;        // 当前页前后保留已载入的页数
 const COMIC_IMAGE_TYPE = "image/webp";
@@ -507,7 +508,7 @@ function applyComicUpdate(manifest) {
   }
 }
 
-async function checkComicUpdate() {
+export async function checkComicUpdate() {
   if (comicChecking) return;
   comicChecking = true;
   try {
@@ -526,7 +527,7 @@ async function checkComicUpdate() {
 
 let comicResumeToasted = false;
 
-function openComic() {
+export function openComic() {
   if (!comicBuilt) {
     comicBuilt = true;
     buildComic();
@@ -549,301 +550,304 @@ function closeComic() {
   toast("点屏幕中间，弹出菜单");
 }
 
-$("btnComic").onclick = openComic;
-$("comicClose").onclick = closeComic;
-$("comicTocBtn").onclick = openComicDrawer;
-$("comicDrawerScrim").onclick = closeComicDrawer;
+/* ---------- 初始化入口 ---------- */
+export function initComic() {
+  $("btnComic").onclick = openComic;
+  $("comicClose").onclick = closeComic;
+  $("comicTocBtn").onclick = openComicDrawer;
+  $("comicDrawerScrim").onclick = closeComicDrawer;
 
-$("comicPrevChap").onclick = () => {
-  const item = comicFlat()[comicIndex];
-  if (item && item.ci > 0) setComicIndex(comicChapterStart(item.ci - 1), true);
-  showComicBars();
-};
-$("comicNextChap").onclick = () => {
-  const item = comicFlat()[comicIndex];
-  if (item && item.ci < comicData.length - 1) setComicIndex(comicChapterStart(item.ci + 1), true);
-  showComicBars();
-};
+  $("comicPrevChap").onclick = () => {
+    const item = comicFlat()[comicIndex];
+    if (item && item.ci > 0) setComicIndex(comicChapterStart(item.ci - 1), true);
+    showComicBars();
+  };
+  $("comicNextChap").onclick = () => {
+    const item = comicFlat()[comicIndex];
+    if (item && item.ci < comicData.length - 1) setComicIndex(comicChapterStart(item.ci + 1), true);
+    showComicBars();
+  };
 
-/* ---------- 进度条拖动与气泡 ---------- */
+  /* ---------- 进度条拖动与气泡 ---------- */
 
-const comicModeSegEl = $("comicModeSeg");
-if (comicModeSegEl) {
-  comicModeSegEl.addEventListener("click", e => {
-    const btn = e.target && e.target.closest ? e.target.closest("button[data-mode]") : null;
-    if (!btn || !comicModeSegEl.contains(btn)) return;
-    setComicMode(btn.getAttribute("data-mode"));
-  });
-}
-
-const scrubRange = $("comicProgress");
-const scrubBubble = $("comicScrubBubble");
-let scrubHideTimer = 0;
-
-function placeScrubBubble(value) {
-  if (!scrubBubble || !scrubRange) return;
-  const wrap = $("comicProgressWrap");
-  const min = Number(scrubRange.min) || 0;
-  const max = Number(scrubRange.max) || 0;
-  const v = Number(value) || 0;
-  const ratio = max > min ? Math.min(1, Math.max(0, (v - min) / (max - min))) : 0;
-  const sItem = comicFlat()[Math.round(v)];
-  scrubBubble.textContent = sItem
-    ? comicData[sItem.ci].t + " " + (sItem.pi + 1) + "/" + (comicData[sItem.ci].pages || []).length
-    : String(Math.round(v) + 1);
-  const w = wrap ? wrap.clientWidth : 0;
-  const bw = scrubBubble.offsetWidth || 44;
-  const half = bw / 2;
-  const pad = 10;
-  let left = pad + ratio * Math.max(0, w - pad * 2);
-  if (w > 0 && w >= half * 2) left = Math.max(half, Math.min(w - half, left));
-  else if (w > 0) left = w / 2;
-  scrubBubble.style.left = left + "px";
-}
-
-function showScrubBubble(value) {
-  if (!scrubBubble) return;
-  if (scrubHideTimer) {
-    clearTimeout(scrubHideTimer);
-    scrubHideTimer = 0;
+  const comicModeSegEl = $("comicModeSeg");
+  if (comicModeSegEl) {
+    comicModeSegEl.addEventListener("click", e => {
+      const btn = e.target && e.target.closest ? e.target.closest("button[data-mode]") : null;
+      if (!btn || !comicModeSegEl.contains(btn)) return;
+      setComicMode(btn.getAttribute("data-mode"));
+    });
   }
-  placeScrubBubble(value);
-  scrubBubble.classList.add("show");
-}
 
-function hideScrubBubble() {
-  if (!scrubBubble) return;
-  if (scrubHideTimer) clearTimeout(scrubHideTimer);
-  scrubHideTimer = setTimeout(() => {
-    scrubHideTimer = 0;
-    scrubBubble.classList.remove("show");
-  }, 120);
-}
+  const scrubRange = $("comicProgress");
+  const scrubBubble = $("comicScrubBubble");
+  let scrubHideTimer = 0;
 
-if (scrubRange) {
-  ["change", "pointerup", "pointercancel", "touchend", "blur"].forEach(ev => {
-    scrubRange.addEventListener(ev, hideScrubBubble);
-  });
-}
-window.addEventListener("resize", hideScrubBubble);
+  function placeScrubBubble(value) {
+    if (!scrubBubble || !scrubRange) return;
+    const wrap = $("comicProgressWrap");
+    const min = Number(scrubRange.min) || 0;
+    const max = Number(scrubRange.max) || 0;
+    const v = Number(value) || 0;
+    const ratio = max > min ? Math.min(1, Math.max(0, (v - min) / (max - min))) : 0;
+    const sItem = comicFlat()[Math.round(v)];
+    scrubBubble.textContent = sItem
+      ? comicData[sItem.ci].t + " " + (sItem.pi + 1) + "/" + (comicData[sItem.ci].pages || []).length
+      : String(Math.round(v) + 1);
+    const w = wrap ? wrap.clientWidth : 0;
+    const bw = scrubBubble.offsetWidth || 44;
+    const half = bw / 2;
+    const pad = 10;
+    let left = pad + ratio * Math.max(0, w - pad * 2);
+    if (w > 0 && w >= half * 2) left = Math.max(half, Math.min(w - half, left));
+    else if (w > 0) left = w / 2;
+    scrubBubble.style.left = left + "px";
+  }
 
-let comicSliderTimer = 0;
-if (scrubRange) {
-  scrubRange.addEventListener("input", e => {
-    const val = Number(e.target.value);
-    const flat = comicFlat();
-    const item = flat[val];
-    if (item) $("comicPageLabel").textContent = (item.pi + 1) + "/" + (comicData[item.ci].pages || []).length;
-    e.target.style.setProperty("--fill", (flat.length > 1 ? val / (flat.length - 1) * 100 : 0) + "%");
-    showScrubBubble(val);
-    clearTimeout(comicSliderTimer);
-    comicSliderTimer = setTimeout(() => {
-      setComicIndex(val, true);
-      showComicBars();
-    }, 160);
-  });
-}
-
-/* ---------- 滚动定位当前页（条漫模式） ---------- */
-
-let comicScrollTick = false;
-$("comicView").addEventListener("scroll", () => {
-  if (comicMode !== "strip" || comicScrollTick) return;
-  comicScrollTick = true;
-  requestAnimationFrame(() => {
-    comicScrollTick = false;
-    const view = $("comicView");
-    const mid = view.scrollTop + view.clientHeight * 0.45;
-    const pages = document.querySelectorAll("#comicBody .comic-page");
-    let lo = 0;
-    let hi = pages.length - 1;
-    let best = comicIndex;
-    while (lo <= hi) {
-      const midIdx = (lo + hi) >> 1;
-      if (pages[midIdx].offsetTop <= mid) { best = midIdx; lo = midIdx + 1; }
-      else hi = midIdx - 1;
+  function showScrubBubble(value) {
+    if (!scrubBubble) return;
+    if (scrubHideTimer) {
+      clearTimeout(scrubHideTimer);
+      scrubHideTimer = 0;
     }
-    if (best !== comicIndex) setComicIndex(best, false);
-  });
-}, {passive: true});
-
-/* ---------- 点击、双击缩放、翻页 ---------- */
-
-let comicTapTimer = 0;
-let comicLastTap = 0;
-
-$("comicView").addEventListener("click", e => {
-  if (e.target.closest("button,input,#comicDrawer,#comicDrawerScrim,#comicNotice")) return;
-  const failedFig = e.target.closest("figure.failed");
-  if (failedFig) {
-    const pageEl = failedFig.closest(".comic-page");
-    if (pageEl) preloadComicAround(Number(pageEl.dataset.index));
-    return;
+    placeScrubBubble(value);
+    scrubBubble.classList.add("show");
   }
-  const now = Date.now();
-  if (now - comicLastTap < 320) {
-    clearTimeout(comicTapTimer);
-    comicLastTap = 0;
-    if (comicZoom > 1) {
-      resetComicZoom();
-      applyComicZoom();
-    } else {
-      comicZoom = 2.2;
-      comicZoomX = 0;
-      comicZoomY = 0;
-      const fig = document.querySelector('#comicBody .comic-page[data-index="' + comicIndex + '"] figure');
-      if (fig) {
-        const r = fig.getBoundingClientRect();
-        const ox = r.width ? Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)) : 50;
-        const oy = r.height ? Math.max(0, Math.min(100, (e.clientY - r.top) / r.height * 100)) : 50;
-        fig.style.transformOrigin = ox + "% " + oy + "%";
+
+  function hideScrubBubble() {
+    if (!scrubBubble) return;
+    if (scrubHideTimer) clearTimeout(scrubHideTimer);
+    scrubHideTimer = setTimeout(() => {
+      scrubHideTimer = 0;
+      scrubBubble.classList.remove("show");
+    }, 120);
+  }
+
+  if (scrubRange) {
+    ["change", "pointerup", "pointercancel", "touchend", "blur"].forEach(ev => {
+      scrubRange.addEventListener(ev, hideScrubBubble);
+    });
+  }
+  window.addEventListener("resize", hideScrubBubble);
+
+  let comicSliderTimer = 0;
+  if (scrubRange) {
+    scrubRange.addEventListener("input", e => {
+      const val = Number(e.target.value);
+      const flat = comicFlat();
+      const item = flat[val];
+      if (item) $("comicPageLabel").textContent = (item.pi + 1) + "/" + (comicData[item.ci].pages || []).length;
+      e.target.style.setProperty("--fill", (flat.length > 1 ? val / (flat.length - 1) * 100 : 0) + "%");
+      showScrubBubble(val);
+      clearTimeout(comicSliderTimer);
+      comicSliderTimer = setTimeout(() => {
+        setComicIndex(val, true);
+        showComicBars();
+      }, 160);
+    });
+  }
+
+  /* ---------- 滚动定位当前页（条漫模式） ---------- */
+
+  let comicScrollTick = false;
+  $("comicView").addEventListener("scroll", () => {
+    if (comicMode !== "strip" || comicScrollTick) return;
+    comicScrollTick = true;
+    requestAnimationFrame(() => {
+      comicScrollTick = false;
+      const view = $("comicView");
+      const mid = view.scrollTop + view.clientHeight * 0.45;
+      const pages = document.querySelectorAll("#comicBody .comic-page");
+      let lo = 0;
+      let hi = pages.length - 1;
+      let best = comicIndex;
+      while (lo <= hi) {
+        const midIdx = (lo + hi) >> 1;
+        if (pages[midIdx].offsetTop <= mid) { best = midIdx; lo = midIdx + 1; }
+        else hi = midIdx - 1;
       }
-      applyComicZoom();
-    }
-    return;
-  }
-  comicLastTap = now;
-  const x = e.clientX;
-  const w = window.innerWidth || 1;
-  if (comicMode === "paged" && comicZoom <= 1 && x < w * 0.3) {
-    clearTimeout(comicTapTimer);
-    comicLastTap = 0;
-    setComicIndex(comicIndex - 1, false);
-    showComicBars();
-    return;
-  }
-  if (comicMode === "paged" && comicZoom <= 1 && x > w * 0.7) {
-    clearTimeout(comicTapTimer);
-    comicLastTap = 0;
-    setComicIndex(comicIndex + 1, false);
-    showComicBars();
-    return;
-  }
-  comicTapTimer = setTimeout(() => {
-    if (comicZoom > 1) return;
-    toggleComicBars();
-  }, 260);
-});
+      if (best !== comicIndex) setComicIndex(best, false);
+    });
+  }, {passive: true});
 
-/* ---------- 翻页模式的左右滑动 ---------- */
+  /* ---------- 点击、双击缩放、翻页 ---------- */
 
-let comicTouchX = 0;
-let comicTouchY = 0;
-$("comicView").addEventListener("touchstart", e => {
-  if (e.touches.length === 1) {
-    comicTouchX = e.touches[0].clientX;
-    comicTouchY = e.touches[0].clientY;
-  }
-}, {passive: true});
-$("comicView").addEventListener("touchmove", e => {
-  if (comicMode !== "paged" || comicZoom > 1 || e.touches.length !== 1) return;
-  const dx = e.touches[0].clientX - comicTouchX;
-  const dy = e.touches[0].clientY - comicTouchY;
-  if (Math.abs(dx) > Math.abs(dy)) {
-    const fig = document.querySelector('#comicBody .comic-page[data-index="' + comicIndex + '"] figure');
-    if (fig) fig.style.transform = "translateX(" + dx * 0.55 + "px)";
-  }
-}, {passive: true});
-$("comicView").addEventListener("touchend", e => {
-  const fig = document.querySelector('#comicBody .comic-page[data-index="' + comicIndex + '"] figure');
-  if (fig && comicZoom <= 1) fig.style.transform = "";
-  if (comicMode !== "paged" || comicZoom > 1 || !e.changedTouches.length) return;
-  const dx = e.changedTouches[0].clientX - comicTouchX;
-  const dy = e.changedTouches[0].clientY - comicTouchY;
-  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
-    setComicIndex(comicIndex + (dx < 0 ? 1 : -1), false);
-    showComicBars();
-  }
-}, {passive: true});
+  let comicTapTimer = 0;
+  let comicLastTap = 0;
 
-/* ---------- 双指缩放与放大后拖动 ---------- */
-
-$("comicView").addEventListener("contextmenu", e => e.preventDefault());
-
-const comicPointers = new Map();
-let comicPinchDist = 0;
-let comicDragX = 0;
-let comicDragY = 0;
-let comicZoomTick = false;
-
-$("comicView").addEventListener("pointerdown", e => {
-  comicPointers.set(e.pointerId, {x: e.clientX, y: e.clientY});
-  comicDragX = e.clientX;
-  comicDragY = e.clientY;
-  if (comicPointers.size === 2) {
-    const pts = Array.from(comicPointers.values());
-    comicPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-  }
-});
-
-$("comicView").addEventListener("pointermove", e => {
-  if (!comicPointers.has(e.pointerId) || comicZoomTick) return;
-  comicZoomTick = true;
-  requestAnimationFrame(() => { comicZoomTick = false; });
-
-  comicPointers.set(e.pointerId, {x: e.clientX, y: e.clientY});
-  if (comicPointers.size === 2) {
-    const pts = Array.from(comicPointers.values());
-    const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-    if (comicPinchDist > 0) {
-      comicZoom = Math.max(1, Math.min(4, comicZoom * dist / comicPinchDist));
-      if (comicZoom <= 1.02) resetComicZoom();
-      else applyComicZoom();
-    }
-    comicPinchDist = dist;
-    return;
-  }
-  if (comicZoom > 1 && comicPointers.size === 1) {
-    comicZoomX += e.clientX - comicDragX;
-    comicZoomY += e.clientY - comicDragY;
-    applyComicZoom();
-  }
-  comicDragX = e.clientX;
-  comicDragY = e.clientY;
-});
-
-const comicPointerEnd = e => {
-  comicPointers.delete(e.pointerId);
-  if (comicPointers.size < 2) comicPinchDist = 0;
-};
-$("comicView").addEventListener("pointerup", comicPointerEnd);
-$("comicView").addEventListener("pointercancel", comicPointerEnd);
-
-document.addEventListener("keydown", e => {
-  if (!$("comicView").classList.contains("show")) return;
-  if (e.key === "ArrowRight" || e.key === "PageDown") setComicIndex(comicIndex + 1, comicMode === "strip");
-  if (e.key === "ArrowLeft" || e.key === "PageUp") setComicIndex(comicIndex - 1, comicMode === "strip");
-  if (e.key === "Escape") closeComicDrawer();
-});
-
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) checkComicUpdate();
-});
-setTimeout(checkComicUpdate, 3000);
-
-/* ---------- 更新浮窗按钮 ---------- */
-
-["pointerdown", "touchstart", "touchend", "click"].forEach(ev => {
-  $("comicNotice").addEventListener(ev, e => e.stopPropagation(), {passive: true});
-});
-$("comicNoticeGo").onclick = () => {
-  dismissComicNotice();
-  if (comicNoticeReload) {
-    location.reload();
-    return;
-  }
-  openComic();
-  if (comicNoticeTarget) {
-    const chapMatch = String(comicNoticeTarget).match(/comicChap(\d+)/);
-    if (chapMatch) {
-      setComicIndex(comicChapterStart(Number(chapMatch[1])), true);
+  $("comicView").addEventListener("click", e => {
+    if (e.target.closest("button,input,#comicDrawer,#comicDrawerScrim,#comicNotice")) return;
+    const failedFig = e.target.closest("figure.failed");
+    if (failedFig) {
+      const pageEl = failedFig.closest(".comic-page");
+      if (pageEl) preloadComicAround(Number(pageEl.dataset.index));
       return;
     }
-    const flat = comicFlat();
-    const idx = flat.findIndex(item => comicNoticeTarget.indexOf(item.pg.src) >= 0);
-    if (idx >= 0) setComicIndex(idx, true);
-  }
-};
-$("comicNoticeClose").onclick = () => {
-  dismissComicNotice();
-};
+    const now = Date.now();
+    if (now - comicLastTap < 320) {
+      clearTimeout(comicTapTimer);
+      comicLastTap = 0;
+      if (comicZoom > 1) {
+        resetComicZoom();
+        applyComicZoom();
+      } else {
+        comicZoom = 2.2;
+        comicZoomX = 0;
+        comicZoomY = 0;
+        const fig = document.querySelector('#comicBody .comic-page[data-index="' + comicIndex + '"] figure');
+        if (fig) {
+          const r = fig.getBoundingClientRect();
+          const ox = r.width ? Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)) : 50;
+          const oy = r.height ? Math.max(0, Math.min(100, (e.clientY - r.top) / r.height * 100)) : 50;
+          fig.style.transformOrigin = ox + "% " + oy + "%";
+        }
+        applyComicZoom();
+      }
+      return;
+    }
+    comicLastTap = now;
+    const x = e.clientX;
+    const w = window.innerWidth || 1;
+    if (comicMode === "paged" && comicZoom <= 1 && x < w * 0.3) {
+      clearTimeout(comicTapTimer);
+      comicLastTap = 0;
+      setComicIndex(comicIndex - 1, false);
+      showComicBars();
+      return;
+    }
+    if (comicMode === "paged" && comicZoom <= 1 && x > w * 0.7) {
+      clearTimeout(comicTapTimer);
+      comicLastTap = 0;
+      setComicIndex(comicIndex + 1, false);
+      showComicBars();
+      return;
+    }
+    comicTapTimer = setTimeout(() => {
+      if (comicZoom > 1) return;
+      toggleComicBars();
+    }, 260);
+  });
+
+  /* ---------- 翻页模式的左右滑动 ---------- */
+
+  let comicTouchX = 0;
+  let comicTouchY = 0;
+  $("comicView").addEventListener("touchstart", e => {
+    if (e.touches.length === 1) {
+      comicTouchX = e.touches[0].clientX;
+      comicTouchY = e.touches[0].clientY;
+    }
+  }, {passive: true});
+  $("comicView").addEventListener("touchmove", e => {
+    if (comicMode !== "paged" || comicZoom > 1 || e.touches.length !== 1) return;
+    const dx = e.touches[0].clientX - comicTouchX;
+    const dy = e.touches[0].clientY - comicTouchY;
+    if (Math.abs(dx) > Math.abs(dy)) {
+      const fig = document.querySelector('#comicBody .comic-page[data-index="' + comicIndex + '"] figure');
+      if (fig) fig.style.transform = "translateX(" + dx * 0.55 + "px)";
+    }
+  }, {passive: true});
+  $("comicView").addEventListener("touchend", e => {
+    const fig = document.querySelector('#comicBody .comic-page[data-index="' + comicIndex + '"] figure');
+    if (fig && comicZoom <= 1) fig.style.transform = "";
+    if (comicMode !== "paged" || comicZoom > 1 || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - comicTouchX;
+    const dy = e.changedTouches[0].clientY - comicTouchY;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      setComicIndex(comicIndex + (dx < 0 ? 1 : -1), false);
+      showComicBars();
+    }
+  }, {passive: true});
+
+  /* ---------- 双指缩放与放大后拖动 ---------- */
+
+  $("comicView").addEventListener("contextmenu", e => e.preventDefault());
+
+  const comicPointers = new Map();
+  let comicPinchDist = 0;
+  let comicDragX = 0;
+  let comicDragY = 0;
+  let comicZoomTick = false;
+
+  $("comicView").addEventListener("pointerdown", e => {
+    comicPointers.set(e.pointerId, {x: e.clientX, y: e.clientY});
+    comicDragX = e.clientX;
+    comicDragY = e.clientY;
+    if (comicPointers.size === 2) {
+      const pts = Array.from(comicPointers.values());
+      comicPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    }
+  });
+
+  $("comicView").addEventListener("pointermove", e => {
+    if (!comicPointers.has(e.pointerId) || comicZoomTick) return;
+    comicZoomTick = true;
+    requestAnimationFrame(() => { comicZoomTick = false; });
+
+    comicPointers.set(e.pointerId, {x: e.clientX, y: e.clientY});
+    if (comicPointers.size === 2) {
+      const pts = Array.from(comicPointers.values());
+      const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      if (comicPinchDist > 0) {
+        comicZoom = Math.max(1, Math.min(4, comicZoom * dist / comicPinchDist));
+        if (comicZoom <= 1.02) resetComicZoom();
+        else applyComicZoom();
+      }
+      comicPinchDist = dist;
+      return;
+    }
+    if (comicZoom > 1 && comicPointers.size === 1) {
+      comicZoomX += e.clientX - comicDragX;
+      comicZoomY += e.clientY - comicDragY;
+      applyComicZoom();
+    }
+    comicDragX = e.clientX;
+    comicDragY = e.clientY;
+  });
+
+  const comicPointerEnd = e => {
+    comicPointers.delete(e.pointerId);
+    if (comicPointers.size < 2) comicPinchDist = 0;
+  };
+  $("comicView").addEventListener("pointerup", comicPointerEnd);
+  $("comicView").addEventListener("pointercancel", comicPointerEnd);
+
+  document.addEventListener("keydown", e => {
+    if (!$("comicView").classList.contains("show")) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown") setComicIndex(comicIndex + 1, comicMode === "strip");
+    if (e.key === "ArrowLeft" || e.key === "PageUp") setComicIndex(comicIndex - 1, comicMode === "strip");
+    if (e.key === "Escape") closeComicDrawer();
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) checkComicUpdate();
+  });
+  setTimeout(checkComicUpdate, 3000);
+
+  /* ---------- 更新浮窗按钮 ---------- */
+
+  ["pointerdown", "touchstart", "touchend", "click"].forEach(ev => {
+    $("comicNotice").addEventListener(ev, e => e.stopPropagation(), {passive: true});
+  });
+  $("comicNoticeGo").onclick = () => {
+    dismissComicNotice();
+    if (comicNoticeReload) {
+      location.reload();
+      return;
+    }
+    openComic();
+    if (comicNoticeTarget) {
+      const chapMatch = String(comicNoticeTarget).match(/comicChap(\d+)/);
+      if (chapMatch) {
+        setComicIndex(comicChapterStart(Number(chapMatch[1])), true);
+        return;
+      }
+      const flat = comicFlat();
+      const idx = flat.findIndex(item => comicNoticeTarget.indexOf(item.pg.src) >= 0);
+      if (idx >= 0) setComicIndex(idx, true);
+    }
+  };
+  $("comicNoticeClose").onclick = () => {
+    dismissComicNotice();
+  };
+}
